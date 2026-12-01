@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 3: JavaScript, focus and state</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/javascript-focus-and-state.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain One B, basic knowledge of programming · about 15 minutes</p>
+<h1>JavaScript, focus and state</h1>
+<p class="why"><b>Why it matters:</b> Domain One is 40% of the exam, and section B is where code decides whether a widget works for keyboard and screen reader users. It also holds two items you missed in the diagnostic.</p>
+<p class="win"><b>Today's win:</b> given a scripted widget, say what it needs for keyboard, focus, state and announcements, and which focus strategy fits. No syntax is tested.</p>
+
+<div data-listen>
+<h2>1. The exam tests concepts, not syntax</h2>
+<p>The BoK says the WAS exam does not cover JavaScript syntax. You must know how asynchronous JavaScript and interactive content affect accessibility, and name the concepts and strategies. Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 13–16</a>.</p>
+<ul>
+<li>Modern screen readers and other AT can process JavaScript, as long as it is coded with accessibility in mind. There are no inherent barriers.</li>
+<li><b>Progressive enhancement:</b> essential content and functionality stay available when JavaScript is unavailable, for example with old browsers, restrictive settings, bandwidth limits or company policy.</li>
+</ul>
+
+<h2>2. Semantic elements vs custom controls</h2>
+<table>
+<caption>An onClick handler on different elements</caption>
+<thead><tr><th>Element</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><th scope="row">&lt;button&gt; or &lt;a&gt;</th><td><ul><li>Mouse and keyboard behavior by default</li></ul></td></tr>
+<tr><th scope="row">&lt;div&gt; (non-semantic)</th><td><ul><li>No keyboard behavior automatically</li><li>Still none after adding tabindex, or focusing it with script</li><li>You must add a keydown or keyup handler for Enter and Space</li></ul></td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>Device-independent event handlers:</b> the function must work with keyboard, mouse, touch or voice. A device-dependent handler relies wholly on one input type, such as a pointer.</li>
+<li><b>Simplify events:</b> an interactive element should generally have one event type. A menu item that expands on hover and follows a link on click is a problem for keyboard users, touch users and gesture-based mobile screen reader users.</li>
+</ul>
+
+<h2>3. Dynamic content</h2>
+<p>JavaScript can change a page without reloading it. The BoK names three mechanisms:</p>
+<ul>
+<li>Toggle CSS classes to hide and show content</li>
+<li>Change ARIA attribute values to reflect an element's state</li>
+<li>Add content to a live region container</li>
+</ul>
+
+<h2>4. Managing focus</h2>
+<ul>
+<li>Focus must be easy to locate, in a logical order, and predictable. Know when to trap it, for example inside a modal component.</li>
+<li>When JavaScript changes the visual focus, for example when a dialog opens, it must move keyboard focus to follow it.</li>
+<li><b>Where to add content:</b> generally after the current point of focus. Screen reader users rarely navigate backward in the DOM, so they miss changes placed earlier.</li>
+<li><b>Composite widget:</b> a UI component with several focusable elements. Tab and Shift+Tab move between components. Arrow keys move inside one.</li>
+</ul>
+<table>
+<caption>Two strategies inside a composite widget (BoK pp. 20–22, and Domain One D3)</caption>
+<thead><tr><th>Strategy</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">Roving tabindex</th><td><ul><li>The active element has tabindex 0, all others have tabindex -1</li><li>Others are still focusable with focus() but out of the Tab order</li><li>On an arrow key, script swaps the values and calls focus() on the new element</li></ul></td></tr>
+<tr><th scope="row">aria-activedescendant</th><td><ul><li>Only the container has DOM focus</li><li>The container's aria-activedescendant value must match the id of the active element, and changes as arrows move</li><li>AT announces the active element although DOM focus stays on the container</li><li>Needed for an editable combobox, because DOM focus must stay inside the input</li></ul></td></tr>
+</tbody>
+</table>
+<p>Following the ARIA Authoring Practices Guide (APG) patterns is recommended for keyboard behavior.</p>
+
+<h2>5. Managing state and announcements</h2>
+<ul>
+<li>Native HTML elements, used as specified, convey their state to AT. Custom controls need ARIA state attributes, with script toggling the values. Examples: selected, expanded or collapsed.</li>
+<li>Page changes without a reload are not obvious to AT users, because they do not receive focus. Success or result messages go in ARIA live regions.</li>
+<li>For reliable announcements, the live or alert container must already be in the DOM at load. Text is then added or exchanged.</li>
+<li><b>Single-page apps:</b> they do not fire a normal page load, so screen readers usually say nothing when AJAX loads content. If a user action caused the load, the BoK recommends: update the page title with JavaScript, send focus to the new content, or announce with aria-live without moving focus. For passive loads, a notice may be unnecessary.</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">&lt;div&gt; with onClick and tabindex</th><td><b>Still needs a keydown or keyup handler for Enter and Space</b></td></tr>
+<tr><th scope="row">Expands on hover, activates on click</th><td><b>Too many events: simplify</b></td></tr>
+<tr><th scope="row">Works without JavaScript</th><td><b>Progressive enhancement</b></td></tr>
+<tr><th scope="row">Editable combobox</th><td><b>aria-activedescendant, DOM focus stays in the input</b></td></tr>
+<tr><th scope="row">Most other composite widgets</th><td><b>Roving tabindex</b></td></tr>
+<tr><th scope="row">AJAX loaded after a button press</th><td><b>Title, focus or aria-live</b></td></tr>
+<tr><th scope="row">Status message announced without focus</th><td><b>Live region already in the DOM</b></td></tr>
+<tr><th scope="row">Content inserted above the user's position</th><td><b>Likely missed: add after focus</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0003">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A developer built a custom "button" from a &lt;div&gt; with an onClick handler and tabindex="0". In one or two sentences, what does it still lack, and what would you tell them to do instead?</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">6. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>7. Mnemonics (ours)</h2>
+<ul>
+<li><b>Roving vs descendant:</b> in roving tabindex the focus <em>roves</em> from item to item. In aria-activedescendant the focus <em>stays home</em> on the container, and only a pointer to the id moves.</li>
+<li><b>Three dynamic mechanisms, C-A-L:</b> Classes, ARIA values, Live regions.</li>
+<li><b>Three SPA moves, T-F-L:</b> Title, Focus, Live.</li>
+<li><b>Add after focus:</b> screen reader users read forward, so put news ahead of them, not behind.</li>
+<li><b>div + onClick:</b> a div is a door with no handle. Tabindex makes the door reachable, but you still have to install the handle (Enter and Space).</li>
+</ul>
+
+<h2>8. Explain it simply (Feynman technique)</h2>
+<p>A real button comes with a handle already fitted: it works with a mouse, a finger and a keyboard. A plain box that you have taught to react to clicks has no handle for the keyboard, even if you let people walk up to it. You must fit the handle yourself.</p>
+<p>When a page changes without reloading, a blind user does not see the change, so you have to tell them: give the message area a place on the page from the start, then put the words in. Move the user's focus along with the screen, and put new things ahead of where they are reading, not behind. For a toolbar or list with many items, either let the spotlight hop from item to item (roving tabindex), or keep the spotlight on the whole group and just say which item is "selected" (aria-activedescendant).</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain One B, pp. 13–16, with Domain One D3, pp. 20–22</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0002-guidelines-and-standards.html"><small>Previous</small><span>Guidelines and standards</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+{"q": "What does the BoK say about JavaScript and assistive technology?",
+ "options": ["Screen readers cannot process any scripts", "Modern AT can process it when coded well", "Only NVDA and JAWS can process scripts", "It needs a polyfill for every browser"],
+ "answer": 1, "why": "JavaScript can be processed by modern screen readers and other AT as long as it is coded with accessibility in mind. There are no inherent barriers."},
+{"q": "What does progressive enhancement mean?",
+ "options": ["Adding more ARIA to each element first", "Building for newest browsers before others", "Replacing native HTML with script widgets", "Core content works even without scripts"],
+ "answer": 3, "why": "Essential content and functionality remain available when JavaScript is unavailable, for example with old browsers, restrictive settings, bandwidth limits or company policy."},
+{"q": "An onClick handler is added to a native <button>. What does it give by default?",
+ "options": ["Both mouse and keyboard behavior built in", "Mouse behavior only until tabindex is added", "Touch behavior only on mobile browsers", "No behavior until ARIA is applied to it"],
+ "answer": 0, "why": "On a semantic element such as a button or link, an onClick event includes both mouse and keyboard functionality by default."},
+{"q": "Why does adding tabindex to a <div> with onClick not make it keyboard-operable?",
+ "options": ["It only moves the div later in the DOM", "It removes the click event listener", "It adds focus but no Enter or Space action", "It disables the native tab order entirely"],
+ "answer": 2, "why": "Keyboard functionality is not automatically included even if the element is made focusable with tabindex. You must add a keydown or keyup event to detect Enter or Space."},
+{"q": "Device-independent event handlers must work with which input modes?",
+ "options": ["Mouse and touch pointer input only", "Keyboard, mouse, touch, and voice", "Keyboard and screen reader input only", "Touch and voice recognition input only"],
+ "answer": 1, "why": "Functionality must be available through different input modes, such as keyboard, mouse, touch or voice. Device-dependent handlers rely wholly on one type, such as a pointer."},
+{"q": "A menu item expands on hover and follows a link on click. Who is affected?",
+ "options": ["Only desktop screen reader users on Windows", "Only people using screen magnification tools", "Only people using speech recognition input", "Keyboard, touch and mobile screen readers"],
+ "answer": 3, "why": "Combining hover expansion and click activation is problematic for keyboard users, touch users and gesture-based mobile screen reader users. A menu item should act as a link or as a button that expands a submenu."},
+{"q": "Which is a JavaScript mechanism the BoK names for dynamic content?",
+ "options": ["Adding content to a live region container", "Replacing the page with a full reload", "Setting every tabindex to a positive value", "Removing the keyboard focus indicator"],
+ "answer": 0, "why": "The BoK names toggling CSS classes, changing ARIA attribute values to reflect state, and adding content to a live region container."},
+{"q": "JavaScript opens a dialog and moves the visual focus. What must it also do?",
+ "options": ["Leave keyboard focus on the trigger button", "Reset keyboard focus to top of the page", "Move keyboard focus to match visual focus", "Hide keyboard focus until the dialog closes"],
+ "answer": 2, "why": "Whenever JavaScript changes the visual focus, such as when a dialog is activated, it should manage keyboard focus to follow the visual focus."},
+{"q": "The BoK gives one example of when to trap focus. Which is it?",
+ "options": ["Inside every site navigation menu", "Within every group of form fields", "Around any content added by AJAX", "Within a modal dialog component"],
+ "answer": 3, "why": "Focus management includes knowing when to trap focus, for example within a modal component."},
+{"q": "Where should new content generally be added relative to the current focus?",
+ "options": ["Before the current point of focus", "After the current point of focus", "At the very top of the document", "Inside the element holding focus"],
+ "answer": 1, "why": "Content should generally be added after the current point of focus."},
+{"q": "Why should new content be added after the current point of focus?",
+ "options": ["Content before focus breaks the CSS cascade", "Browsers block DOM changes above the focus", "Screen reader users seldom navigate backward", "Search engines ignore content above focus"],
+ "answer": 2, "why": "Screen reader users are much less likely to navigate backward in the DOM than forward, so they miss most changes in earlier positions."},
+{"q": "Which keys move focus inside a composite widget?",
+ "options": ["Arrow keys within the component", "Tab and Shift+Tab between items", "Enter and Space between each item", "Page Up and Page Down keys only"],
+ "answer": 0, "why": "Tab and Shift+Tab move focus from one UI component to another. Arrow keys primarily move it inside a complex component with several focusable elements."},
+{"q": "In a roving tabindex, which element has tabindex 0?",
+ "options": ["Every element in the composite widget", "Only the first element in the widget", "Only the widget's container element", "Only the element that is active now"],
+ "answer": 3, "why": "The active element has tabindex 0. All the others have tabindex -1, so they are removed from the natural tab order but still focusable with focus()."},
+{"q": "An editable combobox must keep real DOM focus inside its text input. Which focus strategy fits? (Repeat from the diagnostic.)",
+ "options": ["Roving tabindex across the options", "aria-activedescendant on the combobox", "Moving real focus onto each option", "A modal focus trap around the list"],
+ "answer": 1, "why": "An editable combobox needs aria-activedescendant because actual DOM focus must remain inside the input element."},
+{"q": "With aria-activedescendant, which element has real DOM focus?",
+ "options": ["The currently active descendant item", "Each item in turn during arrow keys", "The container with the supporting role", "The document body of the whole page"],
+ "answer": 2, "why": "Only the container with the role that supports aria-activedescendant has DOM focus. Items get a kind of pseudo focus that AT announces."},
+{"q": "The value of aria-activedescendant must match which attribute?",
+ "options": ["The id of the currently active element", "The tabindex of the active element", "The role of the container element", "The aria-label of the active element"],
+ "answer": 0, "why": "The value applied to the container has to match the id of the focused element, and it changes dynamically as the visual focus moves."},
+{"q": "A button press loads new content with AJAX. Which action does the BoK recommend? (Variant of a diagnostic miss.)",
+ "options": ["Insert it before the current focus", "Rely on the screen reader to announce", "Reload the page to fire a load event", "Send focus to the newly loaded content"],
+ "answer": 3, "why": "The three recommendations are to update the page title with JavaScript, send focus to the new content, or use aria-live to announce without moving focus."},
+{"q": "How is the state of a custom control conveyed to AT?",
+ "options": ["The browser conveys it automatically", "CSS classes alone convey it to AT", "ARIA state attributes toggled with JS", "A title attribute that never changes"],
+ "answer": 2, "why": "Native elements convey their own state. Custom controls need ARIA state attributes, such as selected or expanded, with JavaScript toggling the values."},
+{"q": "For reliable announcements, when must a live region container exist?",
+ "options": ["Created with the first announcement", "Already present in the DOM at load", "Inserted after the user stops typing", "Added once focus leaves the widget"],
+ "answer": 1, "why": "The container marked up as a live or alert region must be present in the DOM when loading. The text can then be added or exchanged dynamically."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>

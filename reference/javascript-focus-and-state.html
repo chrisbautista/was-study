@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>JavaScript, focus and state cheat sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<nav class="nav" aria-label="Reference navigation"><a href="../index.html">Index</a><a href="acronyms.html">Acronyms</a></nav>
+<p class="kicker">Reference · WAS Domain One B</p>
+<h1>JavaScript, focus and state</h1>
+<p class="lede">Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 13–16, 20–22</a>. From <a href="../lessons/0003-javascript-focus-and-state.html">lesson 3</a>. The exam tests concepts, not syntax.</p>
+<ul>
+<li><b>Progressive enhancement:</b> essential content works without JavaScript</li>
+<li><b>&lt;button&gt;, &lt;a&gt; + onClick:</b> mouse and keyboard for free</li>
+<li><b>&lt;div&gt; + onClick:</b> add keydown or keyup for Enter and Space, even with tabindex</li>
+<li><b>Device-independent handlers:</b> keyboard, mouse, touch, voice</li>
+<li><b>Simplify events:</b> one event type per element (not hover to expand plus click to follow)</li>
+<li><b>Dynamic content, C-A-L:</b> toggle Classes, change ARIA values, add to Live region</li>
+<li><b>Focus:</b> predictable; trap in modals; keyboard focus follows visual focus; add content after the focus point</li>
+<li><b>State:</b> native conveys itself; custom needs ARIA state attributes toggled by JS</li>
+<li><b>Live region container:</b> in the DOM at load, then add text</li>
+<li><b>SPA after a user action, T-F-L:</b> update Title, send Focus, or aria-Live</li>
+</ul>
+<table>
+<caption>Composite widget focus strategies</caption>
+<thead><tr><th>Strategy</th><th>Mechanism</th><th>Use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Roving tabindex</th><td><ul><li>Active tabindex 0, others -1</li><li>Script swaps values and calls focus()</li></ul></td><td>Most composite widgets</td></tr>
+<tr><th scope="row">aria-activedescendant</th><td><ul><li>Container keeps DOM focus</li><li>Value = id of the active element</li></ul></td><td>Editable combobox</td></tr>
+</tbody>
+</table>
+<p>Tab and Shift+Tab move between components. Arrow keys move inside one.</p>
+<p><a href="acronyms.html">Acronyms</a></p>
+</main><script src="../assets/prefs.js"></script></body></html>
