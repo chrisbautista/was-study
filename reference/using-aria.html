@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Using ARIA cheat sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<nav class="nav" aria-label="Reference navigation"><a href="../index.html">Index</a><a href="acronyms.html">Acronyms</a></nav>
+<p class="kicker">Reference · WAS Domain One C and D</p>
+<h1>Using ARIA</h1>
+<p class="lede">Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 17–24</a>. From <a href="../lessons/0004-using-aria.html">lesson 4</a>.</p>
+<h2>The five rules</h2>
+<ol>
+<li>Use a native element or attribute if one has the semantics and behavior you need</li>
+<li>Do not change native semantics, unless you really have to</li>
+<li>All interactive ARIA controls must be usable with the keyboard</li>
+<li>No <code>role="presentation"</code> or <code>aria-hidden="true"</code> on a focusable element</li>
+<li>All interactive elements must have an accessible name</li>
+</ol>
+<ul>
+<li><b>Limit:</b> ARIA gives no keyboard behavior or styling</li>
+<li><b>Name</b> announced first, <b>description</b> last (sometimes delayed). WCAG 4.1.2 Name, Role, Value</li>
+<li><b>Name sources:</b> link or button text, alt, linked label, aria-label, title, aria-labelledby. User agents use the highest-priority one. The BoK gives no exact order</li>
+<li><b>Tree items:</b> role, state, name, description, relationship</li>
+<li><b>Pipeline:</b> HTML, DOM, Accessibility Tree, accessibility API, AT</li>
+<li><b>States</b> (aria-expanded, aria-checked) change often. <b>Properties</b> (aria-label, aria-labelledby) less so. aria-valuetext is a property that changes often</li>
+<li><b>APG:</b> informative, Patterns and Practices, not production-ready, test across browsers and AT</li>
+</ul>
+<table>
+<caption>Role categories</caption>
+<thead><tr><th>Category</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abstract</th><td>Never use in content</td></tr>
+<tr><th scope="row">Widget</th><td>button, menu, slider, progressbar, combobox</td></tr>
+<tr><th scope="row">Document structure</th><td>heading, table, cell</td></tr>
+<tr><th scope="row">Landmark</th><td>banner, navigation, main</td></tr>
+<tr><th scope="row">Live region</th><td>alert, status</td></tr>
+<tr><th scope="row">Window</th><td>alertdialog, dialog</td></tr>
+</tbody>
+</table>
+<p><a href="acronyms.html">Acronyms</a></p>
+</main><script src="../assets/prefs.js"></script></body></html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 4: Using ARIA</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/using-aria.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain One C and D, interactive controls and using ARIA · about 18 minutes</p>
+<h1>Using ARIA: the five rules, names and the accessibility tree</h1>
+<p class="why"><b>Why it matters:</b> Domain One is 40% of the exam, and ARIA is where code and assistive technology meet. These rules and definitions are the base for every widget question that follows.</p>
+<p class="win"><b>Today's win:</b> recite the five rules for using ARIA, say how an accessible name is chosen, and explain what the Accessibility Tree is and what ARIA can and cannot do.</p>
+
+<div data-listen>
+<h2>1. What ARIA is for</h2>
+<p>Custom controls and widgets are not automatically barriers. They can be accessible when designed for it, usually with ARIA attributes and patterns that are tested in different environments. ARIA can both degrade and enhance accessibility, depending on correct use. Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 17–24</a>.</p>
+<p>Reasons to use ARIA, from the BoK:</p>
+<ul>
+<li>Make custom widgets understood by AT users</li>
+<li>Programmatically indicate relationships between elements</li>
+<li>Notify users of dynamic updates with live regions</li>
+<li>Hide irrelevant visible content from AT</li>
+<li>Fix inaccessible content without full recoding</li>
+</ul>
+<p><b>Limit:</b> ARIA roles and properties do not give browser keyboard behavior or styling. The author must make elements focusable, implement the expected keyboard interaction and update properties.</p>
+
+<h2>2. The five rules for using ARIA</h2>
+<ol>
+<li>If a native HTML element or attribute already has the semantics and behavior you need, use it instead of adding ARIA to another element.</li>
+<li>Do not change native semantics, unless you really have to.</li>
+<li>All interactive ARIA controls must be usable with the keyboard.</li>
+<li>Do not use <code>role="presentation"</code> or <code>aria-hidden="true"</code> on a focusable element.</li>
+<li>All interactive elements must have an accessible name.</li>
+</ol>
+
+<h2>3. Accessible name and description</h2>
+<ul>
+<li><b>Accessible name:</b> a string that says what an element is for and distinguishes it from other elements. A simple link's name is its link text. A text field's name is usually its correctly linked label.</li>
+<li><b>Accessible description:</b> extra author-provided information, such as an instruction for an input.</li>
+<li><b>Order of announcement:</b> name first, description last, sometimes after a slight delay.</li>
+<li><b>WCAG link:</b> 4.1.2 Name, Role, Value requires a name, and a description where relevant.</li>
+<li><b>Accessible Name and Description Computation:</b> the algorithm user agents use. It walks a list of possible sources and uses the one with the highest priority.</li>
+<li><b>Possible sources:</b>
+  <ul><li>Link text or text inside buttons</li><li>The alt attribute of an image</li><li>A programmatically linked label for a form element</li><li>aria-label or title</li><li>Text nodes referenced by aria-labelledby or aria-describedby</li></ul></li>
+</ul>
+<p>The BoK describes the idea but does not give the exact priority order, so do not memorize an order as "BoK says".</p>
+
+<h2>4. The Accessibility Tree</h2>
+<ul>
+<li>The browser parses HTML into the DOM. What you see is based on the DOM, not on the original source.</li>
+<li>The browser reduces the DOM to a simplified Accessibility Tree and passes it to the operating system's accessibility API. That is what AT interacts with.</li>
+<li>The information exposed is: role, state, name, description and relationship.</li>
+</ul>
+<table>
+<caption>What the tree holds</caption>
+<thead><tr><th>Item</th><th>Meaning and examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Role</th><td><ul><li>The kind of thing</li><li>Examples: button, main content</li></ul></td></tr>
+<tr><th scope="row">State</th><td><ul><li>Its situation</li><li>Examples: disabled, expanded, checked</li></ul></td></tr>
+<tr><th scope="row">Name</th><td><ul><li>Its name or label</li></ul></td></tr>
+<tr><th scope="row">Description</th><td><ul><li>More detail beyond the name, if wanted</li></ul></td></tr>
+<tr><th scope="row">Relationship</th><td><ul><li>How elements relate, if needed</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>5. Roles, states and properties</h2>
+<table>
+<caption>The six ARIA role categories</caption>
+<thead><tr><th>Category</th><th>Purpose and examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abstract</th><td><ul><li>Categorization only</li><li>Authors must not use them in content</li></ul></td></tr>
+<tr><th scope="row">Widget</th><td><ul><li>Interactive controls</li><li>Examples: button, menu, slider, progressbar, combobox</li></ul></td></tr>
+<tr><th scope="row">Document structure</th><td><ul><li>Structure of presented content</li><li>Examples: heading, table, cell</li></ul></td></tr>
+<tr><th scope="row">Landmark</th><td><ul><li>Important parts of a page</li><li>Examples: banner, navigation, main</li></ul></td></tr>
+<tr><th scope="row">Live region</th><td><ul><li>Dynamic content that screen readers announce</li><li>Examples: alert, status</li></ul></td></tr>
+<tr><th scope="row">Window</th><td><ul><li>Content that works as a separate window</li><li>Examples: alertdialog, dialog</li></ul></td></tr>
+</tbody>
+</table>
+<ul>
+<li>Native elements already have implicit roles. Non-semantic elements need an ARIA role from the author.</li>
+<li>The browser does not treat an ARIA role like a native role. ARIA attributes do not change how elements behave.</li>
+<li><b>States</b> reflect an element's condition and often change with interaction. Examples: aria-expanded, aria-checked.</li>
+<li><b>Properties</b> are usually less likely to change. Examples: aria-label, aria-labelledby. Not a strict rule: aria-valuetext is a property that changes often.</li>
+<li>Further groupings: widget attributes (aria-selected), live region attributes (aria-live), drag-and-drop attributes (aria-grabbed), relationship attributes (aria-activedescendant).</li>
+</ul>
+
+<h2>6. The ARIA Authoring Practices Guide (APG)</h2>
+<ul>
+<li>ARIA 1.2 is the normative specification. The APG is informative.</li>
+<li>Two sections: <b>Patterns</b> (widget types, keyboard interaction, roles, states, properties, examples) and <b>Practices</b> (landmarks, names and descriptions, keyboard interface).</li>
+<li>It is not a comprehensive design system or production-ready code. Samples do not cover ARIA support gaps or mobile and touch compatibility, so test with different browser and AT combinations.</li>
+</ul>
+
+<h2>7. Domain One C: habits for custom widgets</h2>
+<ul>
+<li>Code to standards, not to the quirks of one set of technologies.</li>
+<li>Some roles require parent or child roles, and some require attributes.</li>
+<li>Follow authoring practices for semantic structure and keyboard behavior, including general and widget-specific keyboard patterns.</li>
+<li>Test across platforms, browsers and AT. Do not assume it works because it meets a specification.</li>
+<li>Work out whether a failure is a design flaw or poor technology support. Write code that overrides or fixes browser or AT bugs only with great care.</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">A native element exists for this</th><td><b>Rule 1: use it, not ARIA</b></td></tr>
+<tr><th scope="row">A native heading or link given another role</th><td><b>Rule 2: do not change native semantics unless you must</b></td></tr>
+<tr><th scope="row">aria-hidden on a link or button</th><td><b>Rule 4 breach</b></td></tr>
+<tr><th scope="row">Icon-only button, no text</th><td><b>Rule 5: needs an accessible name</b></td></tr>
+<tr><th scope="row">Instruction for an input</th><td><b>Accessible description</b></td></tr>
+<tr><th scope="row">role="button" but no key handling</th><td><b>Rule 3: ARIA gives no keyboard behavior</b></td></tr>
+<tr><th scope="row">Name, role, value</th><td><b>WCAG 4.1.2</b></td></tr>
+<tr><th scope="row">"Not production-ready code"</th><td><b>APG</b></td></tr>
+<tr><th scope="row">Used only for categorization</th><td><b>Abstract role: never in content</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0004">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A teammate adds role="button" to a &lt;span&gt; and thinks it is done. In one or two sentences, name two things still missing and which of the five rules says to avoid this if possible.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">8. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>9. Mnemonics (ours)</h2>
+<ul>
+<li><b>The five rules, N-N-K-N-N:</b> Native first, No override of semantics, Keyboard works, Not hidden if focusable, Named always.</li>
+<li><b>Name vs description:</b> the name is the nameplate on the door, read first. The description is the small print underneath, read last.</li>
+<li><b>Tree items, R-S-N-D-R:</b> Role, State, Name, Description, Relationship.</li>
+<li><b>Pipeline:</b> HTML, then DOM, then Accessibility Tree, then API, then AT. Say it as "Hot Dogs Taste Awesome, Always".</li>
+<li><b>Abstract roles:</b> abstract art hangs in the catalogue, not in the room. Never use it in content.</li>
+</ul>
+
+<h2>10. Explain it simply (Feynman technique)</h2>
+<p>Imagine a vending machine. A real vending machine already has buttons that work. If you build your own machine out of cardboard, you can paint buttons on it, but painting does not make them press. ARIA is the paint and the labels: it tells the screen reader "this is a button, it is open". It does not make the button work. You still have to build the mechanism, which is the keyboard behavior.</p>
+<p>So the five rules say: use the real machine if one exists, do not paint a different label over a working button, make sure the keyboard can operate it, never make something invisible to the screen reader that someone can still reach by tabbing, and always give every button a name.</p>
+<p>The browser also keeps a simpler copy of the page just for helpers like screen readers. That copy lists what each thing is, what condition it is in, its name, any extra note and how it connects to others.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain One C and D, pp. 17–24</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0003-javascript-focus-and-state.html"><small>Previous</small><span>JavaScript, focus and state</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Which is a reason the BoK gives for using ARIA?",
+  "options": [
+   "Adding browser keyboard behavior to widgets",
+   "Styling custom controls automatically",
+   "Indicating relationships between elements",
+   "Replacing the need for semantic HTML"
+  ],
+  "answer": 2,
+  "why": "Reasons include making custom widgets understood by AT, programmatically indicating relationships, notifying users of dynamic updates, hiding irrelevant content from AT, and fixing inaccessible content without full recoding."
+ },
+ {
+  "q": "What do ARIA roles and properties not provide by themselves?",
+  "options": [
+   "Keyboard behavior or visual styling",
+   "Role and state information for AT",
+   "Accessible names for custom widgets",
+   "Relationship info between elements"
+  ],
+  "answer": 0,
+  "why": "ARIA roles and properties do not cause browsers to provide keyboard behavior or styling. The author must make elements focusable, implement the keyboard interaction and update properties."
+ },
+ {
+  "q": "ARIA rule 1 says to prefer which option when it exists?",
+  "options": [
+   "Custom widgets over native elements",
+   "Role attributes over native semantics",
+   "ARIA attributes over HTML attributes",
+   "A native element with its own semantics"
+  ],
+  "answer": 3,
+  "why": "If you can use a native HTML element or attribute with the semantics and behavior you need already built in, do so instead of re-purposing an element with an ARIA role, state or property."
+ },
+ {
+  "q": "ARIA rule 2 says not to do what, unless you really have to?",
+  "options": [
+   "Add an accessible name to a button",
+   "Override an element's native semantics",
+   "Use a landmark role on a section",
+   "Label an input with a visible label"
+  ],
+  "answer": 1,
+  "why": "Rule 2: do not change native semantics, unless you really have to."
+ },
+ {
+  "q": "ARIA rule 3 says all interactive ARIA controls must be usable with what?",
+  "options": [
+   "The keyboard, not only a pointer",
+   "A mouse, touch screen, or stylus",
+   "Voice input as the primary method",
+   "A screen reader in browse mode only"
+  ],
+  "answer": 0,
+  "why": "Rule 3: all interactive ARIA controls must be usable with the keyboard."
+ },
+ {
+  "q": "Rule 4 forbids role=\"presentation\" and which attribute on a focusable element?",
+  "options": [
+   "aria-live=\"polite\"",
+   "aria-label=\"Close\"",
+   "aria-hidden=\"true\"",
+   "aria-expanded=\"false\""
+  ],
+  "answer": 2,
+  "why": "Rule 4: do not use role=\"presentation\" or aria-hidden=\"true\" on a focusable element. It would hide something a keyboard user can still reach."
+ },
+ {
+  "q": "ARIA rule 5 says all interactive elements must have what?",
+  "options": [
+   "A unique id attribute on each one",
+   "An explicit role attribute on each",
+   "A tabindex of zero on each one",
+   "An accessible name for each one"
+  ],
+  "answer": 3,
+  "why": "Rule 5: all interactive elements must have an accessible name."
+ },
+ {
+  "q": "What is the accessible name of a simple link?",
+  "options": [
+   "The URL in its href attribute",
+   "The link text inside the tags",
+   "Its title tooltip text, always",
+   "The id of its parent element"
+  ],
+  "answer": 1,
+  "why": "The accessible name of a simple link is the link text included between the link's start and end tag."
+ },
+ {
+  "q": "In what order do assistive technologies present the name and the description?",
+  "options": [
+   "Description first, then the name",
+   "Both together as one joined string",
+   "Only the description is announced",
+   "Name first, then the description"
+  ],
+  "answer": 3,
+  "why": "The accessible name is presented first. The accessible description is presented last, sometimes after a slight delay."
+ },
+ {
+  "q": "Which Success Criterion requires an element to have an accessible name?",
+  "options": [
+   "4.1.2 Name, Role, Value",
+   "1.4.3 Contrast (Minimum)",
+   "2.4.2 Page Titled",
+   "3.1.1 Language of Page"
+  ],
+  "answer": 0,
+  "why": "Authors must provide an accessible name, as required by WCAG Success Criterion 4.1.2 Name, Role, Value, and a description where relevant."
+ },
+ {
+  "q": "How do user agents choose among possible naming sources?",
+  "options": [
+   "They combine every source into one string",
+   "They always use the title attribute",
+   "They use the highest-priority source found",
+   "They ask the user which one to use"
+  ],
+  "answer": 2,
+  "why": "User agents walk through a list of potential, possibly divergent, naming or describing sources and use the one with the highest priority."
+ },
+ {
+  "q": "What is the Accessibility Tree?",
+  "options": [
+   "A copy of the original HTML source",
+   "A reduced version of the DOM for AT",
+   "A list of all CSS rules on the page",
+   "The tab order of every focusable item"
+  ],
+  "answer": 1,
+  "why": "The browser turns the DOM into a simplified form for assistive technologies, the Accessibility Tree, and passes it to the operating system's accessibility API."
+ },
+ {
+  "q": "Besides role, state, name and description, what else is exposed to AT?",
+  "options": [
+   "Relationships between elements",
+   "Pixel position on the screen",
+   "The CSS class names in use",
+   "Font size and weight values"
+  ],
+  "answer": 0,
+  "why": "The information is role, state, name, description and relationship, which indicates relationships between elements, if needed."
+ },
+ {
+  "q": "Which role category must authors never use in content?",
+  "options": [
+   "Landmark roles for key page regions",
+   "Widget roles for interactive controls",
+   "Live region roles for dynamic updates",
+   "Abstract roles used only to categorize"
+  ],
+  "answer": 3,
+  "why": "Abstract roles are used only for categorization, and authors must not use them in content."
+ },
+ {
+  "q": "Which of these is an ARIA state, not a property?",
+  "options": [
+   "aria-label",
+   "aria-labelledby",
+   "aria-expanded",
+   "aria-describedby"
+  ],
+  "answer": 2,
+  "why": "The BoK's examples of states are aria-expanded and aria-checked. aria-label and aria-labelledby are its examples of properties."
+ },
+ {
+  "q": "Which statement about ARIA states and properties matches the BoK?",
+  "options": [
+   "States often change with user interaction",
+   "Properties always change with interaction",
+   "States stay fixed after the page loads",
+   "Properties and states are the same thing"
+  ],
+  "answer": 0,
+  "why": "States change more frequently with user interaction, and properties less so. It is not a strict rule: aria-valuetext is a property expected to change often."
+ },
+ {
+  "q": "What does the BoK say about the ARIA Authoring Practices Guide?",
+  "options": [
+   "It is a normative part of the ARIA spec",
+   "Its sample code is production-ready",
+   "It covers mobile and touch compatibility",
+   "Test it with varied browsers and AT"
+  ],
+  "answer": 3,
+  "why": "The APG is non-normative and not a comprehensive design system or production-ready code. Its samples do not address ARIA support gaps or mobile and touch compatibility, so testing with different browser and AT combinations is essential."
+ },
+ {
+  "q": "What are the two main sections of the APG?",
+  "options": [
+   "Roles and Properties",
+   "Widgets and Landmarks",
+   "Patterns and Practices",
+   "Guidelines and Techniques"
+  ],
+  "answer": 2,
+  "why": "The APG is organised into Patterns (widget types, keyboard interaction, roles, states and properties) and Practices (landmarks, names and descriptions, keyboard interface)."
+ },
+ {
+  "q": "A widget fails in one AT. What should you determine before writing a workaround?",
+  "options": [
+   "Whether the feature can simply be removed",
+   "Design flaw or poor technology support",
+   "Whether the user's browser is up to date",
+   "Whether the bug is only in one browser"
+  ],
+  "answer": 1,
+  "why": "The BoK says to know how to determine whether an inaccessible outcome is the result of design flaws or poor support of the technology, and to write overriding code only with great care."
+ },
+ {
+  "q": "JavaScript opens a dialog and moves the visual focus. What must it do? (Repeat from lesson 3.)",
+  "options": [
+   "Leave keyboard focus on the trigger button",
+   "Move keyboard focus to match visual focus",
+   "Reset keyboard focus to top of the page",
+   "Hide keyboard focus until the dialog closes"
+  ],
+  "answer": 1,
+  "why": "Whenever JavaScript changes the visual focus, such as when a dialog is activated, it should manage keyboard focus to follow the visual focus."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
