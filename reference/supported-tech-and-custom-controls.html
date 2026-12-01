@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Supported technologies, controls and SPAs cheat sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<nav class="nav" aria-label="Reference navigation"><a href="../index.html">Index</a><a href="acronyms.html">Acronyms</a></nav>
+<p class="kicker">Reference · WAS Domain One E, F and G</p>
+<h1>Supported technologies, custom controls, single-page apps</h1>
+<p class="lede">Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 25–30</a>. From <a href="../lessons/0005-supported-tech-controls-spas.html">lesson 5</a>.</p>
+<ul>
+<li><b>Conformance Requirement 5.2.4:</b> if not delivered in an accessibility-supported way, also provide a supported way</li>
+<li><b>New technology</b> may lack support until browsers and AT update</li>
+<li><b>Newer features and custom ARIA widgets:</b> can be incomplete, inconsistent or buggy. Prefer native</li>
+<li><b>Polyfills and workarounds:</b> caution, security concerns, screen reader behavior can change</li>
+<li><b>Laptop readers (JAWS, NVDA):</b> advanced keyboard shortcuts, customization. <b>Mobile (VoiceOver iOS, TalkBack):</b> touch gestures, less feature-rich</li>
+<li><b>Standard controls:</b> built-in AT support, tested, cheaper, updated</li>
+<li><b>Custom controls:</b> unique interaction or stringent branding. ARIA roles, states, properties. Test with real users. Document</li>
+<li><b>Keyboard model:</b> Tab to the widget, arrows inside; Tab not used inside</li>
+<li><b>Custom role overrides native role:</b> li role=button is a button</li>
+<li><b>role="application":</b> sparingly, overrides heading, landmark, table navigation keys</li>
+<li><b>SPA, user-triggered load:</b> update title, send focus, or aria-live</li>
+<li><b>SPA, passive load:</b> maybe no notice; depends on importance, urgency, above or below position</li>
+</ul>
+<p><a href="acronyms.html">Acronyms</a></p>
+</main><script src="../assets/prefs.js"></script></body></html>

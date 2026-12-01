@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 5: Supported technologies, controls and single-page apps</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/supported-tech-and-custom-controls.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain One E, F and G · about 15 minutes</p>
+<h1>Supported technologies, custom controls and single-page apps</h1>
+<p class="why"><b>Why it matters:</b> Domain One is 40% of the exam. These three sections finish how to build, and they decide when ARIA is the right tool and how AT should be told about changes.</p>
+<p class="win"><b>Today's win:</b> say what accessibility-supported means, when to choose a standard or a custom control, and what to do when a single-page app loads content.</p>
+
+<div data-listen>
+<h2>1. Accessibility-supported technologies (E)</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 25–26</a>.</p>
+<ul>
+<li><b>Accessibility support</b> is a WCAG idea: information or functionality delivered in a way that is not accessibility-supported must also be available in a way that is. This is Conformance Requirement 5.2.4.</li>
+<li>Using a technology in an accessibility-supported way means it works with user agents and AT.</li>
+<li>New technologies may not be supported at first, because browsers and AT may need updating.</li>
+<li>Most modern screen readers support the most important techniques about equally. Newer features, and some custom ARIA widgets, can be incomplete, inconsistent or buggy. Prefer a native element with built-in semantics.</li>
+<li><b>Workarounds and polyfills</b> can be appropriate for missing support or bugs. Screen reader behavior can change at any time, and polyfills have been a source of security concerns, so use them with caution.</li>
+</ul>
+<table>
+<caption>Screen readers: laptop vs mobile</caption>
+<thead><tr><th>Type</th><th>Examples</th><th>Character</th></tr></thead>
+<tbody>
+<tr><th scope="row">Laptop-based</th><td><ul><li>JAWS</li><li>NVDA</li></ul></td><td><ul><li>More robust features</li><li>Advanced keyboard shortcuts and customization</li><li>Suited to complex tasks</li></ul></td></tr>
+<tr><th scope="row">Mobile</th><td><ul><li>VoiceOver on iOS</li><li>TalkBack on Android</li></ul></td><td><ul><li>Rely heavily on touch gestures</li><li>Suited to small screens and quick on-the-go tasks</li><li>Less feature-rich</li></ul></td></tr>
+</tbody>
+</table>
+<p>Screen readers turn text and elements into speech or Braille. Users can move sequentially or jump to elements such as headings or links with keyboard commands or gestures.</p>
+
+<h2>2. Standard controls vs custom controls (F)</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 27–29</a>.</p>
+<table>
+<caption>Choosing a control</caption>
+<thead><tr><th>Choice</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard (native HTML)</th><td><ul><li>Built-in support for AT, voice recognition and keyboard</li><li>Already meets many WCAG criteria</li><li>Familiar and consistent across platforms and browsers</li><li>Pre-built, tested and regularly updated, which saves time and money</li></ul></td></tr>
+<tr><th scope="row">Custom (ARIA)</th><td><ul><li>Needed for unique interactions, such as a sophisticated music player</li><li>Needed when branding or design requirements are stringent</li><li>Requires ARIA roles, states and properties</li><li>Requires testing with real users, including AT users, and documentation for other developers</li></ul></td></tr>
+</tbody>
+</table>
+<ul>
+<li>Native widgets should be used instead of custom ARIA widgets whenever possible. Support for custom widgets varies, especially for less common widgets.</li>
+<li><b>Keyboard model:</b> Tab to the widget as a whole, or to its active or selected element. Then use arrow keys inside it. Tab is generally not used inside the widget.</li>
+<li><b>A custom role completely overrides the native role.</b> A <code>&lt;li role="button"&gt;</code> is a button to the accessibility API, not a list item.</li>
+<li>Some roles require parent or child roles, and some require attributes.</li>
+<li><b>role="application"</b> should be used sparingly, if at all, because it overrides many AT keystrokes, such as those for navigating by headings, landmarks and tables.</li>
+<li>ARIA roles describe widget type (menu, treeitem, slider, progressbar), page structure (headings, regions, tables), state (checked, expanded), and live regions with an interruption policy: critical updates in an alert dialog, incidental updates within the page.</li>
+</ul>
+
+<h2>3. Single-page applications (G)</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 29–30</a>.</p>
+<ul>
+<li>A normal page load makes a screen reader read the page title and, in some cases, a summary such as the number of headings, landmarks and links.</li>
+<li>Single-page apps use AJAX to pull content into the current page, so no page load event fires. Screen readers usually announce nothing, and users may not know new content loaded.</li>
+<li><b>Loaded by a user action</b> (for example pressing a button): notify the user. Update the page title with JavaScript, send focus to the new content, or use aria-live to announce without moving focus.</li>
+<li><b>Loaded passively:</b> a notice may not be needed. It can depend on the content's importance and urgency, and on whether it was inserted above or below the user's current position.</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Not available in a supported way</th><td><b>Needs a supported alternative (5.2.4)</b></td></tr>
+<tr><th scope="row">Polyfill</th><td><b>Use with caution: security concerns</b></td></tr>
+<tr><th scope="row">Touch gestures, small screen</th><td><b>Mobile screen reader</b></td></tr>
+<tr><th scope="row">Advanced shortcuts, customization</th><td><b>Laptop screen reader (JAWS, NVDA)</b></td></tr>
+<tr><th scope="row">&lt;li role="button"&gt;</th><td><b>Treated as a button, not a list item</b></td></tr>
+<tr><th scope="row">Tab to the widget, arrows inside</th><td><b>Typical widget keyboard model</b></td></tr>
+<tr><th scope="row">Unique interaction or strict branding</th><td><b>Custom control, then test and document</b></td></tr>
+<tr><th scope="row">AJAX after a button press</th><td><b>Title, focus or aria-live</b></td></tr>
+<tr><th scope="row">AJAX nobody asked for</th><td><b>Maybe no notice: importance, urgency, position</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0005">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A team wants a custom date picker because it matches the brand. In two or three sentences, say what you would check first, and what they must do if they go ahead.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">4. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>5. Mnemonics (ours)</h2>
+<ul>
+<li><b>Standard first:</b> store-bought door, handle included. Build your own door only if the house is unusual, then add the handle, test it and write the manual.</li>
+<li><b>Custom control to-do, T-D-A:</b> Test with real users, Document, ARIA roles states and properties.</li>
+<li><b>Polyfill:</b> a patch on a patch. Handle with gloves.</li>
+<li><b>Role override:</b> a role is a costume. The costume replaces the person, so li role=button is a button.</li>
+<li><b>SPA nobody rang the bell:</b> no page load means no doorbell. Ring it yourself with Title, Focus or Live.</li>
+</ul>
+
+<h2>6. Explain it simply (Feynman technique)</h2>
+<p>Ready-made controls, like the buttons that come with a browser, are like furniture from a shop: they fit most houses and have been tested by the maker. If you build your own furniture, it can look exactly right, but you must also make sure everyone can use it, test it with real people and write down how it works.</p>
+<p>New tools are not always understood by every helper, such as screen readers, right away, so if something fancy does not work for some of them, you must also offer a way that does. A website that swaps pieces of itself without loading a new page is like a room where the furniture gets changed while a blind person is sitting in it. Nobody tells them unless you do: you can change the title, move their attention to the change, or quietly say "something changed" in a way their reader will speak.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain One E, F and G, pp. 25–30</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0004-using-aria.html"><small>Previous</small><span>Using ARIA: rules, names, the tree</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "What does Conformance Requirement 5.2.4 say about information delivered in a way that is not accessibility-supported?",
+  "options": [
+   "Remove it from the page altogether",
+   "Offer it in a supported way too",
+   "Mark it up with aria-hidden=true",
+   "Report it in the conformance claim"
+  ],
+  "answer": 1,
+  "why": "Any information or functionality provided in a way that is not accessibility-supported must also be available in a way that is accessibility-supported (Conformance Requirement 5.2.4)."
+ },
+ {
+  "q": "Why might a brand-new technology not be accessibility-supported at first?",
+  "options": [
+   "WCAG bans technologies for two years",
+   "Screen readers refuse unfamiliar code",
+   "Specifications are not yet published",
+   "Browsers and AT may need updating first"
+  ],
+  "answer": 3,
+  "why": "New technologies may not be supported immediately because user agents and assistive technologies may need to be redesigned or modified to work with them."
+ },
+ {
+  "q": "What does the BoK say about screen reader support for newer features and custom ARIA widgets?",
+  "options": [
+   "It can be incomplete, inconsistent, or buggy",
+   "It is identical across all screen readers",
+   "It is guaranteed once ARIA 1.2 is followed",
+   "It is stronger than for native elements"
+  ],
+  "answer": 0,
+  "why": "Support for newer features, including some custom ARIA widgets, can sometimes be incomplete, inconsistent or buggy, so a native element is generally preferable."
+ },
+ {
+  "q": "What does the BoK say about polyfills?",
+  "options": [
+   "They always break keyboard support",
+   "WCAG conformance rules ban them",
+   "They have been a security concern",
+   "They cannot be tested with AT"
+  ],
+  "answer": 2,
+  "why": "Polyfills should be used with caution as they have been the source of security concerns. Screen reader behavior can also change at any time."
+ },
+ {
+  "q": "Which is a difference between desktop and mobile screen readers?",
+  "options": [
+   "Desktop readers rely mainly on touch gestures",
+   "Mobile readers rely heavily on touch gestures",
+   "Mobile readers offer more keyboard shortcuts",
+   "Desktop readers are less customizable overall"
+  ],
+  "answer": 1,
+  "why": "Laptop-based readers such as JAWS and NVDA offer advanced keyboard shortcuts and customization. Mobile readers such as VoiceOver on iOS and TalkBack rely heavily on touch gestures and are less feature-rich."
+ },
+ {
+  "q": "Which pair does the BoK give as laptop-based screen readers?",
+  "options": [
+   "VoiceOver on iOS and TalkBack",
+   "TalkBack and Switch Control",
+   "VoiceOver on iOS and Voice Access",
+   "JAWS and NVDA on a laptop"
+  ],
+  "answer": 3,
+  "why": "The BoK gives JAWS and NVDA as laptop-based screen readers, and VoiceOver on iOS and TalkBack on Android as mobile ones."
+ },
+ {
+  "q": "In most widgets, which keys navigate inside the widget?",
+  "options": [
+   "Tab and Shift+Tab move within the widget",
+   "Enter and Space move within the widget",
+   "Arrow keys navigate within the widget",
+   "Page Up and Down move within the widget"
+  ],
+  "answer": 2,
+  "why": "You tab to the widget as a whole, or to its active element, then use the arrow keys to navigate within it. Tab is generally not used for navigation within the widget."
+ },
+ {
+  "q": "An element is written as &lt;li role=\"button\"&gt;. How does the accessibility API treat it?",
+  "options": [
+   "As a button rather than a list item",
+   "As a list item with button styling",
+   "As both a list item and a button",
+   "As a generic element with no role"
+  ],
+  "answer": 0,
+  "why": "A custom role completely overrides the native role, so the element is treated as a button, not as a list item."
+ },
+ {
+  "q": "What do you lose when role=\"application\" is used?",
+  "options": [
+   "The ability to use Tab between controls",
+   "Screen reader speech output for forms",
+   "Mouse and touch input on that region",
+   "Heading and landmark jump keystrokes"
+  ],
+  "answer": 3,
+  "why": "The application role overrides many AT keystrokes, such as those that let screen reader users navigate by headings, landmarks and tables. It should be used sparingly, if at all."
+ },
+ {
+  "q": "Which is a reason to choose a standard control?",
+  "options": [
+   "It needs more custom ARIA roles",
+   "It allows stricter branding control",
+   "It comes tested with built-in AT support",
+   "It supports unique interaction features"
+  ],
+  "answer": 2,
+  "why": "Standard controls have built-in support for AT, are pre-built and thoroughly tested, are regularly updated, and save time and money. The other options are reasons for custom controls."
+ },
+ {
+  "q": "Which is a reason custom controls become necessary?",
+  "options": [
+   "Standard controls fail most WCAG criteria",
+   "Unique interactions or strict branding needs",
+   "Custom controls need no accessibility testing",
+   "Native controls cannot be used with AT"
+  ],
+  "answer": 1,
+  "why": "The BoK's examples are a sophisticated music player with unique interaction features, and specific, stringent branding requirements that standard controls cannot meet."
+ },
+ {
+  "q": "After building a custom control, what does the BoK say to do?",
+  "options": [
+   "Test with real users and document it",
+   "Rely on the ARIA spec to guarantee it",
+   "Skip testing if it follows the APG",
+   "Test only with one screen reader"
+  ],
+  "answer": 0,
+  "why": "Always test with real users, including those with disabilities, and document custom controls meticulously so other developers can implement and use them accessibly."
+ },
+ {
+  "q": "Single-page applications do not fire which event?",
+  "options": [
+   "A keyboard event on the main region",
+   "Any DOM update to the new content",
+   "A title change in the browser tab",
+   "A normal page load event for each view"
+  ],
+  "answer": 3,
+  "why": "Single-page applications do not fire normal page load events. They use AJAX to pull content into the current page rather than loading a new page."
+ },
+ {
+  "q": "What does a screen reader typically do on a normal page load?",
+  "options": [
+   "Stays silent until the user navigates",
+   "Moves focus to the first heading",
+   "Reads the page title, maybe a summary",
+   "Reads the entire page aloud at once"
+  ],
+  "answer": 2,
+  "why": "Screen readers typically react to a page load by reading the page title and, in some cases, a summary of semantic elements such as the number of headings, landmarks and links."
+ },
+ {
+  "q": "AJAX content loads passively, not from a user action. Is a notification needed?",
+  "options": [
+   "Maybe not; depends on urgency and position",
+   "Always, with an assertive live region",
+   "Always, by moving focus to the content",
+   "Never, because passive updates are silent"
+  ],
+  "answer": 0,
+  "why": "Users may not need to be notified. It can depend on the importance and urgency of the new content, and on whether it was inserted above or below the user's current position."
+ },
+ {
+  "q": "With aria-activedescendant, which element has real DOM focus? (Repeat from lesson 3.)",
+  "options": [
+   "The currently active descendant item",
+   "The container with the supporting role",
+   "Each item in turn during arrow keys",
+   "The document body of the whole page"
+  ],
+  "answer": 1,
+  "why": "Only the container with the role that supports aria-activedescendant has DOM focus. The items get pseudo focus that AT announces."
+ },
+ {
+  "q": "How many of WCAG 2.2's nine new criteria are at Level AA? (Repeat from lesson 2.)",
+  "options": [
+   "Two of the nine",
+   "Three of the nine",
+   "Nine of the nine",
+   "Four of the nine"
+  ],
+  "answer": 3,
+  "why": "WCAG 2.2 added 9 new Success Criteria: 2 at level A, 4 at level AA and 3 at level AAA."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
