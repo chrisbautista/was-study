@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 2: Guidelines and standards</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/guidelines-and-standards.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain One A, guidelines, principles and techniques · about 15 minutes</p>
+<h1>Guidelines and standards: WCAG, ATAG, ARIA, EN 301 549</h1>
+<p class="why"><b>Why it matters:</b> Domain One is 40% of the exam, and section A is its foundation: every later question assumes you can tell which document says what, and which parts are required.</p>
+<p class="win"><b>Today's win:</b> given any W3C or EU document name, say what it covers, whether it is normative, and one fact the exam likes to ask about it.</p>
+
+<div data-listen>
+<h2>1. Who writes what</h2>
+<p>Accessibility depends on web content, browsers, assistive technology (AT) and authoring tools all working together. The World Wide Web Consortium (W3C) publishes approved standards as "W3C Recommendations". Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 7–8</a>.</p>
+<table>
+<caption>The W3C Web Accessibility Initiative (WAI) documents</caption>
+<thead><tr><th>Document</th><th>Covers</th><th>Exam note</th></tr></thead>
+<tbody>
+<tr><th scope="row">WCAG</th><td>Web content</td><td><ul><li>Primary version for the exam is 2.2</li></ul></td></tr>
+<tr><th scope="row">UAAG</th><td>User agents: browsers and media players</td><td><ul><li>Out of scope for the WAS certification</li></ul></td></tr>
+<tr><th scope="row">ATAG</th><td>Software and services used to create web content</td><td><ul><li>Two parts, A and B (see below)</li></ul></td></tr>
+<tr><th scope="row">WAI-ARIA 1.2</th><td>A technical specification that fills in missing semantics</td><td><ul><li>Aimed at dynamic content and custom widgets</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>2. Normative vs non-normative</h2>
+<table>
+<caption>What is required and what is only guidance</caption>
+<thead><tr><th>Kind</th><th>Examples</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row">Normative</th><td><ul><li>WCAG 2.2</li><li>ATAG 2.0</li><li>WAI-ARIA 1.2</li></ul></td><td><ul><li>Defines the practices required for conformance</li><li>States the minimum for an accessible site</li></ul></td></tr>
+<tr><th scope="row">Non-normative</th><td><ul><li>How to Meet WCAG 2.2</li><li>Techniques for WCAG 2.2</li><li>Understanding documents</li><li>Implementing ATAG 2.0</li><li>ARIA Authoring Practices Guide</li></ul></td><td><ul><li>Guidance for interpreting and meeting the requirements</li><li>Not required for conformance</li><li>May change more often, to follow technologies and best practice</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>3. WCAG in one page</h2>
+<ul>
+<li><b>Structure:</b> Principles, then Guidelines, then Success Criteria (SC). Each guideline has at least one SC.</li>
+<li><b>Four principles (POUR):</b>
+  <ul><li>Perceivable</li><li>Operable</li><li>Understandable</li><li>Robust</li></ul></li>
+<li><b>Levels:</b> every SC is A, AA or AAA. Meeting all A SC is "conforms to level A". Meeting all A and AA is level AA. Meeting every SC is level AAA.</li>
+<li><b>Most laws and policies</b> that cite WCAG focus on level AA. WCAG itself says AAA should not be required as a general policy for entire sites, because some content cannot meet every AAA criterion.</li>
+<li><b>Additive:</b> a site that conforms to WCAG 2.2 or 2.1 also conforms to 2.0.</li>
+</ul>
+<table>
+<caption>Versions (BoK p. 10)</caption>
+<thead><tr><th>Version</th><th>What it added</th></tr></thead>
+<tbody>
+<tr><th scope="row">WCAG 2.0, 2008</th><td><ul><li>The base set of criteria</li></ul></td></tr>
+<tr><th scope="row">WCAG 2.1, 2018</th><td><ul><li>12 more SC at A and AA</li><li>New input modes: touch and speech</li><li>More for low vision and cognitive disabilities</li><li>Screen orientation</li></ul></td></tr>
+<tr><th scope="row">WCAG 2.2, final Oct 2023</th><td><ul><li>9 new SC: 2 at A, 4 at AA, 3 at AAA</li><li>Cognitive: authentication, form entries, provision of help</li><li>Keyboard: Focus Not Obscured</li><li>Pointer: Target Size, Dragging Movements</li></ul></td></tr>
+<tr><th scope="row">WCAG 3.0</th><td><ul><li>Early development, several years from a Public Recommendation</li><li>Likely a new conformance model and some requirements not testable so far</li></ul></td></tr>
+</tbody>
+</table>
+
+<h2>4. Techniques and Understanding documents</h2>
+<ul>
+<li><b>Sufficient Technique:</b> if content meets it, it meets the SC.</li>
+<li><b>Failure Technique:</b> if content shows it, the content does not meet the SC.</li>
+<li><b>Advisory Technique:</b> optional or conditional, a best practice or one possible way.</li>
+<li>All of these, and the Understanding documents, are non-normative. Updating or retiring Techniques is slow, so some now look dated. Some Sufficient Techniques may now count as insufficient because better implementations exist.</li>
+</ul>
+
+<h2>5. ATAG 2.0</h2>
+<ul>
+<li><b>What an authoring tool is:</b> software or a service used to produce web content, for example a WYSIWYG editor, site builder, form generator, social media site or learning management system.</li>
+<li><b>Two parts:</b>
+  <ul><li>Part A: an accessible user interface for the tool itself</li><li>Part B: support for producing accessible content</li></ul></li>
+<li>Organised like WCAG: principles, guidelines, SC at A, AA and AAA. ATAG currently refers to WCAG 2.0, but WCAG 2.1 and 2.2 criteria are easy to add to an ATAG analysis.</li>
+</ul>
+
+<h2>6. WAI-ARIA 1.2</h2>
+<ul>
+<li>A technical specification of WAI with attributes that fill in missing semantics, especially for dynamic content and custom widgets.</li>
+<li>The spec defines an ontology of roles. The non-normative Authoring Practices Guide shows how to apply roles, states and properties to common patterns.</li>
+<li>ARIA versions can differ in structure and semantics, which affects user agent and screen reader support. Know the current status to spot outdated implementations.</li>
+</ul>
+
+<h2>7. EN 301 549</h2>
+<table>
+<caption>EN 301 549 facts (BoK pp. 11–13)</caption>
+<thead><tr><th>Topic</th><th>Facts</th></tr></thead>
+<tbody>
+<tr><th scope="row">What and who</th><td><ul><li>A harmonised European standard from CEN, CENELEC and ETSI</li><li>Developed on a European Commission "Mandate", to support EU legislation</li><li>Voluntary: it gives presumed conformity, and other technical solutions are allowed</li><li>Started as a procurement standard</li></ul></td></tr>
+<tr><th scope="row">Version and law</th><td><ul><li>Current version 3.2.1, published 2021</li><li>Annex A: presumed conformance tables for the Web Accessibility Directive (2016/2102), public sector bodies</li><li>Being updated under Mandate 587 for the European Accessibility Act, in force 28 June 2025</li></ul></td></tr>
+<tr><th scope="row">Scope</th><td><ul><li>Broader than the web: hardware, software, support services, websites, documents and apps</li><li>Clause 4: functional performance statements (user needs)</li><li>Clauses 5 to 13: technical requirements</li></ul></td></tr>
+<tr><th scope="row">WCAG link</th><td><ul><li>Clauses 9, 10, 11 harmonise with WCAG</li><li>Version 3.2.1 references WCAG 2.1 levels A and AA, plus WCAG2ICT</li><li>AAA referred to in 9.5; WCAG conformance requirements in 9.6</li></ul></td></tr>
+<tr><th scope="row">Annexes</th><td><ul><li>A: presumed conformance for the Directive; Table A.1 has 38 additional requirements for web content beyond the WCAG SC</li><li>B: maps functional performance statements to technical clauses, to assess impact on user groups</li><li>C: test procedures, but no detailed methodology</li></ul></td></tr>
+<tr><th scope="row">Outside Europe</th><td><ul><li>Australia: AS EN 301 549</li><li>Also used in Canada, Mexico and Kenya</li><li>VPAT 2.4 Rev EU maps to it</li></ul></td></tr>
+</tbody>
+</table>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">WYSIWYG editor, site builder, LMS</th><td><b>ATAG</b></td></tr>
+<tr><th scope="row">Browsers and media players</th><td><b>UAAG, out of scope</b></td></tr>
+<tr><th scope="row">"Required for conformance"</th><td><b>Normative</b></td></tr>
+<tr><th scope="row">Techniques, Understanding, APG</th><td><b>Non-normative</b></td></tr>
+<tr><th scope="row">Meeting it means the SC fails</th><td><b>Failure Technique</b></td></tr>
+<tr><th scope="row">Touch, speech, orientation, low vision</th><td><b>Added in WCAG 2.1</b></td></tr>
+<tr><th scope="row">Authentication, help, Target Size, Dragging</th><td><b>Added in WCAG 2.2 (9 SC)</b></td></tr>
+<tr><th scope="row">Hardware, software, documents, public procurement</th><td><b>EN 301 549</b></td></tr>
+<tr><th scope="row">Maps user needs to technical clauses</th><td><b>EN 301 549 Annex B</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0002">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A colleague says "the Techniques say it is required". Explain, in one or two sentences, why that is wrong and what is actually required.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">8. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>9. Mnemonics (ours)</h2>
+<ul>
+<li><b>POUR:</b> content is poured into a cup, and the cup must be Perceivable, Operable, Understandable, Robust.</li>
+<li><b>Techniques, S-F-A:</b> Sufficient Succeeds, Failure Fails, Advisory Advises.</li>
+<li><b>WCAG 2.2 split, 2-4-3:</b> two at A, four at AA, three at AAA. Count the digits: 2 + 4 + 3 = 9.</li>
+<li><b>EN 301 549 clauses 9-10-11:</b> 9 Web, 10 non-web documents, 11 Software. "Web, Words, Software".</li>
+<li><b>ATAG parts:</b> A is Access to the tool, B is Building accessible content.</li>
+</ul>
+
+<h2>10. Explain it simply (Feynman technique)</h2>
+<p>Think of building a house. The building code is the rulebook the inspector uses: if you break it, the house fails. WCAG, ATAG and ARIA are like that code: they are "normative". The how-to handbooks that contractors read, such as the Techniques, the Understanding notes and the ARIA Authoring Practices Guide, help you meet the code but are not the code. They can be updated quickly as tools improve.</p>
+<p>WCAG sorts its rules into three levels, A, AA and AAA, and most laws ask for A plus AA. ATAG is the code for the tools that make websites. EN 301 549 is Europe's version of a code for all digital products, not only websites, and it copies the WCAG web rules into its own web clauses.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+</div>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain One A, pp. 5–13</a>. Also worth opening once: <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 (W3C)</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0001-diagnostic.html"><small>Previous</small><span>Diagnostic quiz</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+{"q": "Which W3C guideline covers WYSIWYG editors, site builders and learning management systems?",
+ "options": ["UAAG", "WCAG", "ATAG", "ARIA"],
+ "answer": 2, "why": "ATAG addresses software and services people use to create web content. UAAG covers browsers and media players."},
+{"q": "Which guideline is out of scope for the WAS certification?",
+ "options": ["UAAG", "ATAG", "WCAG", "ARIA"],
+ "answer": 0, "why": "The BoK says UAAG, which addresses user agents such as browsers and media players, is out of the scope of the WAS certification."},
+{"q": "Which document is normative?",
+ "options": ["Techniques for WCAG 2.2", "ARIA Authoring Practices", "Understanding WCAG 2.2", "The WAI-ARIA 1.2 spec"],
+ "answer": 3, "why": "Guidelines and specifications (WCAG, ATAG, WAI-ARIA 1.2) are normative. Techniques, Understanding documents and the Authoring Practices Guide are not."},
+{"q": "Why may non-normative documents change more often than normative ones?",
+ "options": ["They skip review by accessibility experts", "They adapt to new tech and best practice", "They are rewritten with each WCAG version", "They define the conformance requirements"],
+ "answer": 1, "why": "Non-normative documents give guidance, are not required for conformance, and can change to follow changing technologies and current best practice."},
+{"q": "Content shows a Failure Technique. What follows?",
+ "options": ["It does not meet the criterion", "It meets the criterion partly", "It meets the criterion at A", "It follows an optional best practice"],
+ "answer": 0, "why": "If content fails any Failure Technique, it does not meet the success criterion. Advisory Techniques are the optional ones."},
+{"q": "Which kind of Technique is an optional or conditional best practice?",
+ "options": ["Sufficient", "Failure", "Advisory", "Normative"],
+ "answer": 2, "why": "Advisory Techniques are optional or conditional and may represent best practice. Sufficient Techniques meet the SC, and Failure Techniques show it is not met."},
+{"q": "How many Success Criteria did WCAG 2.2 add? (Repeat from the diagnostic.)",
+ "options": ["12 new criteria", "9 new criteria", "7 new criteria", "4 new criteria"],
+ "answer": 1, "why": "WCAG 2.2 added 9 new SC. The 12 is WCAG 2.1's addition over 2.0, so do not mix them up."},
+{"q": "How are WCAG 2.2's nine new criteria split across levels?",
+ "options": ["3 at A, 4 at AA, 2 at AAA", "4 at A, 2 at AA, 3 at AAA", "2 at A, 3 at AA, 4 at AAA", "2 at A, 4 at AA, 3 at AAA"],
+ "answer": 3, "why": "The BoK gives 2 at level A, 4 at level AA and 3 at level AAA."},
+{"q": "Which topics did WCAG 2.1 add criteria for?",
+ "options": ["Touch and speech input, low vision, cognition", "Authentication, form entry, help provision", "Focus not obscured, target size, dragging", "Photosensitivity, captions, audio description"],
+ "answer": 0, "why": "WCAG 2.1 added criteria for new input modes like touch and speech, and for low vision, cognitive disabilities and screen orientation. The other lists describe WCAG 2.2 or older material."},
+{"q": "A site conforms to WCAG 2.2. What else does it conform to because WCAG is additive?",
+ "options": ["WCAG 3.0 once published", "Level AAA of WCAG 2.2", "WCAG 2.1 and WCAG 2.0", "The whole of EN 301 549"],
+ "answer": 2, "why": "WCAG has an additive approach: sites conforming to 2.2 or 2.1 also conform to 2.0."},
+{"q": "What does WCAG say about requiring Level AAA as a general policy for entire sites?",
+ "options": ["Required for all public sector sites", "Not recommended, some content cannot meet it", "Required once a site includes video", "Recommended after Level AA is reached"],
+ "answer": 1, "why": "WCAG states it is not recommended as a general policy because it is not possible to satisfy all Level AAA criteria for some content."},
+{"q": "What is the status of WCAG 3.0?",
+ "options": ["A final recommendation since 2023", "A replacement for ATAG next year", "A draft that only adds AAA rules", "Early work, new conformance model"],
+ "answer": 3, "why": "WCAG 3.0 is in early stages, likely years from a Public Recommendation, with a new conformance model and some requirements not deemed testable so far."},
+{"q": "What are the two main parts of ATAG?",
+ "options": ["Accessible tool UI, accessible content support", "Accessible browser, support for AT users", "Accessible code output, accessible documentation", "Principles for authors, principles for testers"],
+ "answer": 0, "why": "ATAG Part A is providing an accessible user interface and Part B is supporting the production of accessible content."},
+{"q": "ATAG currently refers directly to which WCAG version?",
+ "options": ["WCAG 2.1", "WCAG 2.2", "WCAG 3.0", "WCAG 2.0"],
+ "answer": 3, "why": "ATAG currently refers to WCAG 2.0, though WCAG 2.1 and 2.2 criteria are easy to bring into an ATAG analysis."},
+{"q": "Which EN 301 549 clauses harmonise with WCAG for web, non-web documents and software?",
+ "options": ["Clauses 4, 5 and 6", "Clauses 12, 13 and 14", "Clauses 9, 10 and 11", "Clauses 5, 6 and 7"],
+ "answer": 2, "why": "Clauses 9, 10 and 11 harmonise with WCAG. Version 3.2.1 references WCAG 2.1 levels A and AA."},
+{"q": "Which EN 301 549 annex maps functional performance statements to technical clauses?",
+ "options": ["Annex A", "Annex B", "Annex C", "Clause 4"],
+ "answer": 1, "why": "Annex B maps the user needs of clause 4 to the technical clauses, so you can assess impact on user groups. Annex A covers the Web Accessibility Directive and Annex C the test procedures."},
+{"q": "Annex A of EN 301 549 gives presumed conformance for which law?",
+ "options": ["The European Accessibility Act", "US Rehabilitation Act, Section 508", "The UN disability rights convention", "The Web Accessibility Directive"],
+ "answer": 3, "why": "Annex A has tables of presumed conformance for websites and apps under the Web Accessibility Directive (2016/2102), covering public sector bodies."},
+{"q": "What is the stated purpose of WAI-ARIA attributes?",
+ "options": ["To add browser behavior to custom controls", "To style widgets for assistive technology", "To fill in missing semantics for AT users", "To replace HTML elements with roles"],
+ "answer": 2, "why": "ARIA fills in missing semantics, particularly for dynamic content and custom widgets. It does not add native browser behavior."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>

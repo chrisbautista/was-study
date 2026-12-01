@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 1: Diagnostic quiz</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Diagnostic review, all three domains · about 15 minutes</p>
+<h1>Diagnostic quiz</h1>
+<p class="why"><b>Why it matters:</b> your exam window is the second to last week of March, and one quiz now shows which of the three domains to teach first.</p>
+<p class="win"><b>Today's win:</b> a score by domain, so the next lessons target what you do not know yet instead of what you already do.</p>
+
+<div data-listen>
+<h2>How to use this page</h2>
+<p>This is a review page with no new content. It samples the <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge</a> (BoK) in the exam's proportions: 8 questions from Domain One, 8 from Domain Two and 4 from Domain Three. Every question starts with its domain tag, <b>D1</b>, <b>D2</b> or <b>D3</b>.</p>
+<ul>
+<li>A wrong answer is not a grade. "Not yet" tells you what to teach next.</li>
+<li>No timer. Take as long as you need.</li>
+<li>Guessing is fine, but say so when you report: it tells the teacher which answers were solid.</li>
+<li>When you finish, paste the summary line, for example <code>14/20. Missed: 2, 4, 5</code>, into the terminal.</li>
+</ul>
+<p>Want recall practice instead of recognition? Tick <b>Think first</b> in the quiz tools. The choices stay hidden until you ask for them.</p>
+</div>
+
+<div class="own" data-key="lesson-0001">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">Before you start: which domain do you expect to be weakest, and why?</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>After the quiz</h2>
+<ul>
+<li>Paste your summary line to your teacher in the terminal.</li>
+<li>The teacher will record the result and pick lesson 2 from your misses.</li>
+<li>You may start anywhere on the <a href="../index.html">index</a>. Next up is only a suggestion.</li>
+</ul>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3 (IAAP, Oct 2024)</a>. Stuck? Ask your teacher in the terminal.</p>
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0002-guidelines-and-standards.html" class="nx"><small>Next</small><span>Guidelines and standards</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+{"q": "<b>D1.</b> An editable combobox must keep real DOM focus inside its text input. Which focus strategy fits?",
+ "options": ["Roving tabindex across the options", "Moving real focus onto each option", "aria-activedescendant on the combobox", "A modal focus trap around the list"],
+ "answer": 2, "why": "The BoK's own example: an editable combobox needs aria-activedescendant because actual DOM focus must remain inside the input element."},
+{"q": "<b>D1.</b> In a roving tabindex toolbar, what do the items that are not active receive?",
+ "options": ["tabindex -1, still focusable by script", "tabindex 0, so Tab reaches each item", "A positive tabindex in visual order", "Removal from the DOM until needed"],
+ "answer": 0, "why": "Only the active element has tabindex 0. The rest have tabindex -1, so they are out of the Tab order but can still be focused with element.focus()."},
+{"q": "<b>D1.</b> A &lt;div&gt; with an onClick handler is made focusable with tabindex. What else do keyboard users still need?",
+ "options": ["A title attribute naming the control", "aria-pressed toggled on every click", "A larger visible focus outline only", "keydown handling for Enter and Space"],
+ "answer": 3, "why": "A non-semantic element gets no keyboard behavior automatically, even when focusable. You must add keydown/keyup handling for Enter and Space."},
+{"q": "<b>D1.</b> When must an aria-live container exist in the DOM?",
+ "options": ["Created together with its first message", "Already present when the page loads", "Added only after focus leaves the form", "Injected by script on each update"],
+ "answer": 1, "why": "The BoK says the container marked up as a live or alert region must be present in the DOM when loading. Text can then be added or exchanged dynamically."},
+{"q": "<b>D1.</b> A button click loads new content with AJAX. Which action does the BoK recommend?",
+ "options": ["Insert it before the current focus", "Rely on the screen reader to announce", "Update the page title with JavaScript", "Reload the page to fire a load event"],
+ "answer": 2, "why": "For content loaded by a user action, the BoK recommends updating document.title, sending focus to the new content, or announcing with aria-live. Screen readers usually say nothing for AJAX loads."},
+{"q": "<b>D1.</b> Why does the BoK say role=\"application\" should be used sparingly, if at all?",
+ "options": ["It overrides many AT navigation keys", "It removes elements from the Tab order", "It hides the whole subtree from AT", "It disables touch gestures on mobile"],
+ "answer": 0, "why": "It overrides many assistive technology keystrokes, including the ones for navigating by headings, landmarks and tables."},
+{"q": "<b>D1.</b> Which element must never carry aria-hidden=\"true\" or role=\"presentation\"?",
+ "options": ["A decorative icon next to text", "A focusable link or button element", "A collapsed off-canvas menu panel", "A repeated visual separator line"],
+ "answer": 1, "why": "ARIA rule 4: do not use role=\"presentation\" or aria-hidden=\"true\" on a focusable element. It would hide something a keyboard user can still reach."},
+{"q": "<b>D1.</b> How many Success Criteria did WCAG 2.2 add?",
+ "options": ["6 new criteria", "12 new criteria", "15 new criteria", "9 new criteria"],
+ "answer": 3, "why": "WCAG 2.2 added 9 new Success Criteria: 2 at A, 4 at AA and 3 at AAA. The 12 belongs to WCAG 2.1 over 2.0."},
+{"q": "<b>D2.</b> In WCAG-EM, which step comes right after exploring the website?",
+ "options": ["Define the evaluation scope", "Evaluate the selected sample", "Select a representative sample", "Report the evaluation findings"],
+ "answer": 2, "why": "The five steps in order: define the scope, explore the website, select a representative sample, evaluate the selected sample, report the findings."},
+{"q": "<b>D2.</b> One step of a multi-step checkout fails WCAG. What is the effect on conformance?",
+ "options": ["The whole process fails conformance", "Only the failing page is affected", "Level A still holds for the process", "Sampling keeps the process conforming"],
+ "answer": 0, "why": "Conformance Requirement 3, complete processes: every page in a process must conform at the target level, so one broken step breaks the whole process."},
+{"q": "<b>D2.</b> Which Success Criterion does the non-interference conformance requirement name?",
+ "options": ["1.4.1 Use of Color", "3.1.1 Language of Page", "2.4.6 Headings and Labels", "2.1.2 No Keyboard Trap"],
+ "answer": 3, "why": "Non-interference names 1.4.2 Audio Control, 2.1.2 No Keyboard Trap, 2.2.2 Pause, Stop, Hide and 2.3.1 Three Flashes or Below Threshold."},
+{"q": "<b>D2.</b> The BoK recommends Narrator with which browser?",
+ "options": ["Google Chrome", "Microsoft Edge", "Apple Safari", "Mozilla Firefox"],
+ "answer": 1, "why": "The recommended Windows combinations are JAWS with Chrome, NVDA with Firefox or Chrome, and Narrator with Edge."},
+{"q": "<b>D2.</b> What does passing one ACT Rule show?",
+ "options": ["The success criterion is fully met", "The page conforms at Level AA", "That rule's specific error is absent", "The product can claim full support"],
+ "answer": 2, "why": "Passing a rule only means no error addressed by that particular rule was found. ACT Rules are atomic and a Success Criterion usually covers more aspects."},
+{"q": "<b>D2.</b> Which check do automated testing tools handle poorly?",
+ "options": ["Whether alt text is meaningful", "Whether an element has a name", "Whether ARIA values are valid", "Whether ARIA parents nest correctly"],
+ "answer": 0, "why": "Tools detect formal issues, such as a missing alt attribute. A human must judge whether the alt text that is present makes sense."},
+{"q": "<b>D2.</b> How do Agile and Waterfall differ for accessibility testing?",
+ "options": ["Waterfall tests in every sprint", "Agile tests early and often", "Agile tests once at the end", "Waterfall tests early and often"],
+ "answer": 1, "why": "Agile tests early and often. Waterfall tests at the end, where time and budget pressure make tests thin or skipped, and late fixes cost more."},
+{"q": "<b>D2.</b> You want a hint hidden visually but still read by screen readers. Which CSS defeats that goal?",
+ "options": ["Clipping it into a tiny 1px box", "Positioning it far off the screen", "Using a visually-hidden CSS class", "Applying display:none to the hint"],
+ "answer": 3, "why": "The BoK says display:none or visibility:hidden hide content for screen reader users too, so they do not serve the author's intention."},
+{"q": "<b>D3.</b> A defect sits in a shared dialog component used on 40 pages. Which prioritization factor applies?",
+ "options": ["Repeated issues in code", "Cost-benefit of the repair", "Legal risk of the defect", "Impact on the interface"],
+ "answer": 0, "why": "Repeated issues: problems in a template, component library or design system recur everywhere that code is reused, so fixing them gives outsized value."},
+{"q": "<b>D3.</b> Which VPAT 2.4 edition maps to EN 301 549 only?",
+ "options": ["VPAT 2.4 Rev 508", "VPAT 2.4 Rev WCAG", "VPAT 2.4 Rev EU", "VPAT 2.4 INT"],
+ "answer": 2, "why": "Rev 508 is Section 508, Rev EU is EN 301 549, Rev WCAG is WCAG 2.1, and INT incorporates all three."},
+{"q": "<b>D3.</b> Which is one of the BoK's five fix-versus-redesign factors?",
+ "options": ["Legal risk of the specific issue", "Code complexity and maintainability", "Low-effort repairs and quick wins", "Impact on interface redesign scale"],
+ "answer": 1, "why": "The five are severity and scope of defects, code complexity and maintainability, user impact, resource availability and future-proofing. The others are prioritization factors."},
+{"q": "<b>D3.</b> Who should preferably produce a vendor's Accessibility Conformance Report?",
+ "options": ["The vendor's in-house engineering team", "The vendor's own sales and legal staff", "The buyer's own procurement office team", "An independent accessibility professional"],
+ "answer": 3, "why": "The BoK says it is preferable that vendors use an independent accessibility professional to create their ACR, rather than producing it in-house."}
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
