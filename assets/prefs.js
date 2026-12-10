@@ -50,10 +50,28 @@
     lb.onclick = () => {
       if (ss.speaking) { ss.cancel(); idle(); return; }
       const u = new SpeechSynthesisUtterance(($('[data-listen]') || $('main')).innerText);
+      u.lang = 'en-US'; u.rate = +pf.rate || 1;
+      const v = ss.getVoices().find(x => x.voiceURI === pf.voice); if (v) { u.voice = v; u.lang = v.lang; }
       u.onend = u.onerror = idle; ss.speak(u);
       lb.textContent = 'Stop listening'; st.textContent = 'Reading aloud';
     };
     bar.append(lb, st); anchor.after(bar);
+    const panel = $('#prefs');
+    if (panel) { // voice and speed pickers, saved with the other reading options
+      const vl = document.createElement('label'); vl.innerHTML = 'Read-aloud voice<select></select>';
+      const rl = document.createElement('label'); rl.innerHTML = 'Read-aloud speed<select>' + [['0.8', 'Slower'], ['1', 'Normal'], ['1.2', 'Faster'], ['1.4', 'Fastest']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('') + '</select>';
+      const vs = vl.firstElementChild, rs = rl.firstElementChild;
+      const fill = () => {
+        const all = ss.getVoices().filter(v => /^en/i.test(v.lang));
+        vs.innerHTML = '<option value="">Browser default</option>' + all.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join('');
+        vs.value = all.some(v => v.voiceURI === pf.voice) ? pf.voice : '';
+      };
+      fill(); ss.addEventListener('voiceschanged', fill);
+      rs.value = pf.rate || '1';
+      vs.onchange = () => { pf.voice = vs.value; apply(); };
+      rs.onchange = () => { pf.rate = rs.value; apply(); };
+      panel.querySelector('[data-reset]').before(vl, rl);
+    }
     addEventListener('pagehide', () => ss.cancel());
   }
 

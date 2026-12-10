@@ -41,12 +41,52 @@
     summarize();
   }
 
+  // Copy button for the summary line (Invoker Commands, with a click fallback)
+  const timers = new WeakMap();
+  function report(btn, ok) {
+    const tip = btn.nextElementSibling;
+    clearTimeout(timers.get(btn));
+    btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed');
+    tip.textContent = '';
+    btn.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(() => (tip.textContent = ok ? 'Copied' : 'Copy failed'));
+    timers.set(btn, setTimeout(() => { btn.removeAttribute('data-copied'); btn.removeAttribute('data-failed'); tip.textContent = ''; }, 2000));
+  }
+  function legacyCopy(text) { // for file:// pages, where navigator.clipboard may be missing
+    const prev = document.activeElement;
+    const f = Object.assign(document.createElement('textarea'), { value: text });
+    f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(f); f.select();
+    try { return document.execCommand('copy'); } finally { f.remove(); prev?.focus({ preventScroll: true }); }
+  }
+  async function copyLine(btn, target) {
+    const clone = target.cloneNode(true); clone.querySelector('.copy')?.remove();
+    const text = clone.textContent.trim();
+    try {
+      try { await navigator.clipboard.writeText(text); } catch { if (!legacyCopy(text)) throw 0; }
+      report(btn, true);
+    } catch { report(btn, false); }
+  }
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', e => { if (e.command === '--copy') copyLine(e.source, e.target); }, true);
+  } else {
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('button[command="--copy"]');
+      const t = btn && document.getElementById(btn.getAttribute('commandfor'));
+      if (t) copyLine(btn, t);
+    });
+  }
+
   function summarize() {
     summary.innerHTML = '';
     if (answered() < data.length) return;
     const missed = data.map((_, i) => i).filter(i => !res[i]);
     const line = document.createElement('p');
     line.textContent = `${rightN()}/${data.length}. Missed: ${missed.length ? missed.map(i => i + 1).join(', ') : 'none'}`;
+    line.id = 'score-line';
+    const copy = document.createElement('span'); copy.className = 'copy';
+    copy.innerHTML = '<button type="button" class="copy-button" command="--copy" commandfor="score-line" aria-label="Copy summary line"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button><span class="tip" role="status"></span>';
+    line.append(copy);
     summary.append(line);
     if (missed.length) {
       const ul = document.createElement('ul');

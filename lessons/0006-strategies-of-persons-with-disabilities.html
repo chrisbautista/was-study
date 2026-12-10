@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 6: How people with disabilities use the web</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/strategies-of-persons-with-disabilities.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain One H · about 20 minutes</p>
+<h1>How people with disabilities use the web</h1>
+<p class="why"><b>Why it matters:</b> this finishes Domain One. Knowing how each user group works tells you why a design choice helps or blocks them, and the exam names the tools.</p>
+<p class="win"><b>Today's win:</b> for each of six user groups, say what they do, which tools they use, and what in the page breaks their strategy.</p>
+
+<div data-listen>
+<h2>0. Two key terms</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 31–32</a>.</p>
+<ul>
+<li><b>Adaptive strategies:</b> configuring standard software and hardware to your needs. Examples: bigger text, changed text and background colour, slower mouse speed, captions on.</li>
+<li><b>Assistive technology (AT):</b> software or hardware such as screen readers and magnification software, or alternative input devices such as keyboard or voice input.</li>
+<li>Standard computers, mobile devices, operating systems and browsers already have built-in accessibility features.</li>
+</ul>
+
+<h2>1. Users without vision</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 32–34</a>.</p>
+<ul>
+<li>A <b>screen reader</b> processes content on the desktop and in browsers and converts it to text-to-speech and Braille.</li>
+<li>A <b>refreshable Braille display</b> is an external device with rows of pins. Each pin raises or lowers to form a Braille character.</li>
+<li>A common strategy is to use headings or landmarks to scan the page, then other keyboard commands to explore. Some users use only a few keys: arrow keys to move item to item, Tab to reach focusable items.</li>
+<li>Users call up lists of headings, links and form controls. That only works with correct semantic markup.</li>
+<li><b>Linear:</b> screen readers present content in a line. Reading order follows the DOM, and by default so does focus order.</li>
+<li>Screen readers use the accessibility API to read the accessibility tree. Semantic elements in the DOM change what is in the tree.</li>
+<li><b>Modes</b> for interacting with specific content vary: read/browse mode, forms mode, application mode, the VoiceOver rotor and the TalkBack menu.</li>
+<li><b>Touch:</b> a screen reader replaces the visual touch model with gestures. Swipe right goes forward, swipe left goes back, double-tap anywhere activates the current button or link. Gestures vary by brand.</li>
+<li>Many also use voice input, because repetitive physical work can cause problems such as carpal tunnel, and voice is often quicker than a virtual keyboard.</li>
+<li>Output can vary with the browser, screen reader and version.</li>
+</ul>
+<p>Named tools: JAWS, NVDA, VoiceOver (Mac and iOS), ChromeVox, TalkBack (Android).</p>
+
+<h2>2. Users with low vision</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 34–36</a>.</p>
+<ul>
+<li>Three strategies: browser text enlargement and zoom, changing colours in the browser or operating system, and magnifying tools.</li>
+<li>Magnification users often use a mouse, plus Tab and keyboard commands to speed up. They may alter colours, contrasts, fonts, focus indicators and cursors.</li>
+<li>They mix zooming with screen reading, switching the reader on briefly for text beyond the magnified area or for long text.</li>
+<li>Moderate built-in browser zoom and high zoom plus a screen reader are different strategies.</li>
+<li><b>Magnification software</b> enlarges everything on screen, up to 60 times (6000%), with colour and contrast settings such as inverting colours or a custom pointer.</li>
+<li><b>Orientation</b> is hard at high magnification. Users zoom out for an overview, then back in. <b>Focus tracking</b> moves the visible area with the pointer or keyboard focus.</li>
+<li>Content that appears on hover or focus (custom tooltips, submenus) must be dismissible. The pointer must be able to move over it without it disappearing.</li>
+<li>Built in: Magnifier (Windows), vision accessibility features (Mac, iPhone), Magnification and font and display size (Android). Their features are limited, so many use independent tools.</li>
+<li>Windows tools: SuperNova, ZoomText, and <b>Fusion</b> (JAWS screen reader plus screen magnification).</li>
+</ul>
+
+<h2>3. Users with limited reading capacities</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 36–38</a>.</p>
+<ul>
+<li>Includes people with ADHD, dyslexia, Irlen syndrome or memory loss. They may use Kurzweil or platform text-to-speech, or no AT at all. Some prefer audio, video or slides to text.</li>
+<li>They may change text size, text and background colour, font, spacing, and line width, or use their own style sheet.</li>
+<li><b>Real text, not images of text.</b> Otherwise AT and browser settings struggle to alter it. Section headings and semantic markup help too.</li>
+<li><b>Text-to-speech (TTS):</b> you see and hear text read aloud together, so people spend energy on meaning, not decoding. Unlike a screen reader, it gives no semantic or navigation hints.</li>
+<li>Laptops have built-in TTS and browsers have read-aloud extensions. Beyond that: read&amp;write and BrowseAloud (Texthelp), NaturalReader and Kurzweil. Mobile devices have TTS and dictation built in.</li>
+</ul>
+
+<h2>4. Users with cognitive disabilities</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 38–39</a>.</p>
+<ul>
+<li>A very diverse group, including concentration problems, neurological and neuropsychiatric conditions, autism, AD(H)D and dyslexia. Neurodivergent people may not identify as disabled.</li>
+<li>Needs: a clean, simple layout, plain simple language, as much user control as possible, and content in alternative forms (text, image, audio).</li>
+<li>Semantic markup plus CSS presentation allows adaptation by browser settings, plugins and style sheets.</li>
+<li>Appropriate graphics help. Overused or animated graphics distract and raise cognitive load.</li>
+<li>Predictable and consistent design, appearance, operation and navigation keep users on task. Novel or unexpected structures confuse.</li>
+<li>They often use the same AT as the reading group (TTS, adapted presentation). They may also use ad blockers and screen masking to focus.</li>
+</ul>
+
+<h2>5. Users with motor disabilities</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 39–42</a>.</p>
+<ul>
+<li>Includes paralysis, tremors, pain, rheumatism, arthritis, limited sensation and limb differences. They use mouse-like devices, keyboard-like devices, or voice control.</li>
+<li>Keyboard users move sequentially through focusable elements, so focus order must be logical and match the visual order. Focus order breaks when interactive elements are inserted, for example appended at the end of the page.</li>
+<li>A clearly visible focus indicator is essential for sighted keyboard users.</li>
+<li><b>Keys:</b> Tab and Shift+Tab move between focusable items. Enter activates links. Enter or Space activates buttons. Arrow keys work inside complex widgets.</li>
+<li><b>Keyboard-only versus screen reader users:</b> no jumping between headings, lists, links or fields, and no spoken announcement of focus. So provide a <b>skip to main content</b> link and a visible focus.</li>
+<li>Large, clearly visible click areas matter. Avoid duplicate link names so speech input can address each one. Prediction and autofill cut keystrokes. Support different input devices.</li>
+<li><b>Input methods:</b> ergonomic keyboard or mouse, head pointer, mouth stick, sip-and-puff, voice-controlled mouse grid, on-screen keyboard with trackball or joystick, switches (foot, shoulder, sip-and-puff), voice recognition, eye tracking.</li>
+<li><b>Pointer software:</b> SteadyMouse (tremors), EyeGaze and Tobii (eye tracking), Switch Control on iOS and on Android, Mac OS head pointer.</li>
+</ul>
+<h3>Speech recognition</h3>
+<ul>
+<li>It turns speech into text or commands. You can navigate, activate controls, dictate and fill forms, in the browser or the whole OS.</li>
+<li>Commands mirror the keyboard: say "Tab" or "Shift-Tab". To activate, say "Click" plus the visible text, such as "Click home".</li>
+<li><b>Same link text twice:</b> a command shows a number next to every link, and you say "click seven".</li>
+<li><b>No labels:</b> say "MouseGrid" for a numbered grid overlay, and home in on the target.</li>
+<li>Built in: Windows Speech Recognition, Voice Control on macOS and iOS, Voice Access on Android. Standalone software supports more. The most popular is Dragon (desktop) and Dragon Anywhere (iOS and Android).</li>
+</ul>
+
+<h2>6. Users with auditory disabilities</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK p. 43</a>.</p>
+<ul>
+<li>They do not use special AT, but they have needs.</li>
+<li><b>Early hearing loss (before language acquisition):</b> often prefer sign language. Written language can feel like a foreign language. Sign language video is a WCAG 2.1 AAA criterion. Easy-to-read language and icons or images help.</li>
+<li><b>Late hearing loss:</b> prefer written information. Transcripts and accurate captions matter. Using only automated or AI tools creates many chances for incorrect translation.</li>
+<li>Pre-recorded audio-only needs a transcript. It can sit on the same screen using a disclosure (show and hide).</li>
+<li>Video needs captions. <b>Closed captions</b> (users can hide or show them) are preferable to open captions because they are customizable.</li>
+<li>Pre-recorded video where sound does not convey the visuals needs an audio described version, for people with visual disabilities.</li>
+</ul>
+
+<div class="note"><b>Study task with no detail in the BoK text:</b> the BoK lists "know the consequences of using contrast enhancement modes such as Windows High Contrast Mode" as a study task, but the section itself says nothing more. I did not quiz it. Ask if you want a note from W3C or Microsoft sources, labelled as outside the BoK.</div>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rows of pins that raise and lower</th><td><b>Refreshable Braille display</b></td></tr>
+<tr><th scope="row">Double-tap anywhere</th><td><b>Touch screen reader gesture to activate</b></td></tr>
+<tr><th scope="row">Reading order follows the DOM</th><td><b>Linear presentation</b></td></tr>
+<tr><th scope="row">Up to 6000%</th><td><b>Screen magnification software</b></td></tr>
+<tr><th scope="row">JAWS plus magnification</th><td><b>Fusion</b></td></tr>
+<tr><th scope="row">Tooltip hides when pointer moves onto it</th><td><b>Content must be hoverable and dismissible</b></td></tr>
+<tr><th scope="row">Text read aloud, no semantic hints</th><td><b>Text-to-speech, not a screen reader</b></td></tr>
+<tr><th scope="row">Literacy support software</th><td><b>Kurzweil</b></td></tr>
+<tr><th scope="row">Ad blockers, screen masking</th><td><b>Cognitive disability: focus on the task</b></td></tr>
+<tr><th scope="row">Items appended at end of DOM</th><td><b>Focus order problem</b></td></tr>
+<tr><th scope="row">Cannot jump by headings, long nav</th><td><b>Skip to main content link</b></td></tr>
+<tr><th scope="row">Two links with the same text, voice user</th><td><b>Number overlay: "click seven"</b></td></tr>
+<tr><th scope="row">No labels, voice user</th><td><b>MouseGrid</b></td></tr>
+<tr><th scope="row">Captions users can turn off</th><td><b>Closed captions, preferred</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0006">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">Pick two user groups from this lesson. In two or three sentences each, say how they move through a page and one design choice that would break it.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">7. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>8. Mnemonics (ours)</h2>
+<ul>
+<li><b>Six groups, V-L-R-C-M-A:</b> Vision (none), Low vision, Reading, Cognitive, Motor, Auditory. "Very Large Rocks Crush Many Ants."</li>
+<li><b>Screen reader is a line:</b> a train on one track. It goes in DOM order, and users hop off at headings or landmark stations.</li>
+<li><b>Magnifier is a keyhole:</b> you see a small circle. Zoom out for the map, zoom in for the street. Fusion = JAWS + Magnifier.</li>
+<li><b>TTS is a karaoke bar:</b> it highlights and speaks the words but says nothing about the room's layout.</li>
+<li><b>Voice words:</b> "Click" + text, "click seven" for twins, "MouseGrid" for mystery buttons.</li>
+<li><b>Closed captions:</b> a door you can close. Open captions are painted on the wall.</li>
+</ul>
+
+<h2>9. Explain it simply (Feynman technique)</h2>
+<p>People use the web in very different ways. Someone who cannot see uses a program that reads the page out loud, in the same order the page is built, and they jump between headings like chapter titles. Someone who sees only a little uses a magnifying glass for the screen, and it is easy to get lost when it is very big.</p>
+<p>Some people read better when the words are spoken while they watch, so the words must be real text, not pictures of text. Some need calm, simple, predictable pages. Some cannot use a mouse, so they use the keyboard, switches, their eyes or their voice, and they need to see where they are and skip the boring parts. Some cannot hear, so they need captions and written versions.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain One H, pp. 31–43</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0005-supported-tech-controls-spas.html"><small>Previous</small><span>Supported technologies, custom controls, SPAs</span></a><a href="0007-compatibility-conformance-wcag-em.html" class="nx"><small>Next</small><span>Compatibility, conformance and WCAG-EM</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "What is a refreshable Braille display?",
+  "options": [
+   "A speech mode that reads each letter aloud",
+   "A software panel that enlarges text on screen",
+   "A device whose pins rise to form characters",
+   "A tactile overlay that sits on a touchscreen"
+  ],
+  "answer": 2,
+  "why": "It is an external device made up of rows of pins. Each pin can raise or lower to form a Braille character, and the screen reader sends text to it."
+ },
+ {
+  "q": "What is a common strategy for screen reader users on a new page?",
+  "options": [
+   "Scan by headings or landmarks, then dive in",
+   "Read every single element from top to bottom",
+   "Tab through every link before anything else",
+   "Search for the footer to find the sitemap"
+  ],
+  "answer": 0,
+  "why": "A common strategy is to use headings or landmark regions to scan the page, then use other keyboard commands to explore relevant content in more detail."
+ },
+ {
+  "q": "In what order does a screen reader present page content?",
+  "options": [
+   "Visually, left to right then top to bottom",
+   "By priority, as ranked by the browser engine",
+   "By tabindex value, then by heading level",
+   "Linearly, in DOM order of the elements"
+  ],
+  "answer": 3,
+  "why": "Unlike how most people visually use an interface, screen readers present content linearly. The reading order follows the order of the elements in the DOM."
+ },
+ {
+  "q": "A blind user has a screen reader on a touchscreen. How do they activate the current button?",
+  "options": [
+   "Tap directly on the button once",
+   "Double-tap anywhere on the screen",
+   "Swipe right across the button area",
+   "Press and hold on the button itself"
+  ],
+  "answer": 1,
+  "why": "Screen reader gestures include swipe right to go forward, swipe left to go back, and double-tap anywhere on the screen to activate the current button or link. Exact gestures vary by brand."
+ },
+ {
+  "q": "Why do magnification users zoom out and then in again?",
+  "options": [
+   "To reset the browser to its default size",
+   "To make the screen reader start reading",
+   "To get an overview or find their place",
+   "To reduce the load on the graphics card"
+  ],
+  "answer": 2,
+  "why": "Orientation is hard at high magnification. Zooming out gives an overview and shows where you are. Zooming in again explores content in depth."
+ },
+ {
+  "q": "Content appears on hover or keyboard focus, such as a custom tooltip. What must users be able to do?",
+  "options": [
+   "Move the pointer over it without it vanishing",
+   "Keep it open only while the trigger is hovered",
+   "Dismiss it only by reloading the page",
+   "Skip it, since extra content is optional"
+  ],
+  "answer": 0,
+  "why": "The extra content should be dismissible, and the pointer must be able to move over it without it disappearing, so it can be read and interacted with."
+ },
+ {
+  "q": "What does Fusion combine?",
+  "options": [
+   "NVDA screen reader plus text-to-speech",
+   "JAWS screen reader plus magnification",
+   "Dragon speech input plus eye tracking",
+   "ZoomText magnifier plus Switch Control"
+  ],
+  "answer": 1,
+  "why": "Fusion is listed as a combination of the JAWS screen reader and screen magnification."
+ },
+ {
+  "q": "Why must text be real text and not images of text?",
+  "options": [
+   "Images of text always load more slowly",
+   "Fonts cannot be embedded in image files",
+   "Search engines skip images on every page",
+   "AT and browsers cannot alter that text"
+  ],
+  "answer": 3,
+  "why": "If text is an image, it becomes difficult or impossible for assistive technology and browser settings to alter the text."
+ },
+ {
+  "q": "How does text-to-speech software for readers differ from a screen reader?",
+  "options": [
+   "It reads out the page structure and landmarks",
+   "It requires a refreshable Braille display unit",
+   "It voices text without semantic or nav hints",
+   "It works only on mobile phones and tablets"
+  ],
+  "answer": 2,
+  "why": "TTS focuses on text content and does not offer additional semantic information or navigation hints, since most people in this group do not need that level of support."
+ },
+ {
+  "q": "Which product is described as educational software built to provide literacy support?",
+  "options": [
+   "Kurzweil",
+   "ZoomText",
+   "SteadyMouse",
+   "EyeGaze"
+  ],
+  "answer": 0,
+  "why": "Kurzweil is the educational software designed to provide literacy support. ZoomText is magnification, SteadyMouse is tremor mouse software, and EyeGaze is eye tracking."
+ },
+ {
+  "q": "Which design quality helps users with cognitive disabilities complete tasks and stay focused?",
+  "options": [
+   "Novel navigation structures that keep users alert",
+   "Animated graphics throughout to hold attention",
+   "Dense layouts that show every option at once",
+   "Predictable and consistent design and navigation"
+  ],
+  "answer": 3,
+  "why": "Predictable and consistent design, appearance, operation and navigation help these users complete tasks and stay focused. Unexpected or novel navigation can confuse, and overused animated graphics add cognitive load."
+ },
+ {
+  "q": "Which tools might a user with cognitive disabilities use to focus on the task at hand?",
+  "options": [
+   "Sip-and-puff mice and head pointers",
+   "Ad blockers and screen masking tools",
+   "Braille displays and screen magnifiers",
+   "Switch devices operated by foot or shoulder"
+  ],
+  "answer": 1,
+  "why": "People with limited cognition may use ad blockers, screen masking and similar tools to help them focus on the present task."
+ },
+ {
+  "q": "According to the BoK, focus order problems often occur when what happens?",
+  "options": [
+   "Interactive items are appended at the page's end",
+   "Page text is displayed in a very large font size",
+   "Images are given empty alt attributes by mistake",
+   "Pages are shown in a narrow browser window width"
+  ],
+  "answer": 0,
+  "why": "By default, focus order follows DOM order. Problems often occur when interactive elements are inserted into the DOM, for example appended at the end of the page."
+ },
+ {
+  "q": "Keyboard-only users cannot jump between headings. What best practice helps on pages with many links?",
+  "options": [
+   "Add a heading before every single link",
+   "Set a positive tabindex on the main area",
+   "Provide a skip to main content link",
+   "Hide the navigation from keyboard users"
+  ],
+  "answer": 2,
+  "why": "Unlike screen reader users, keyboard-only users cannot jump between headings, lists, links or form fields, so it is best practice to provide a skip to main content link."
+ },
+ {
+  "q": "How does avoiding duplicate link names help speech input users?",
+  "options": [
+   "Each link can be named by voice unambiguously",
+   "Links are announced faster by the screen reader",
+   "The pointer lands on the correct link sooner",
+   "Voice commands no longer need any link text"
+  ],
+  "answer": 0,
+  "why": "When duplication of link names is avoided, elements can be addressed unambiguously by speech input."
+ },
+ {
+  "q": "Controls have no labels. What can a speech recognition user do to home in on one?",
+  "options": [
+   "Say Show Labels to name each control",
+   "Say Read Page to list each control",
+   "Say Focus Next to jump to the target",
+   "Say MouseGrid to show a numbered grid"
+  ],
+  "answer": 3,
+  "why": "Users can activate a grid overlay by saying MouseGrid, then repeatedly focus on numbered boxes until they have homed in on the element."
+ },
+ {
+  "q": "Which is the built-in speech recognition feature on Android?",
+  "options": [
+   "Voice Control",
+   "Voice Access",
+   "Switch Control",
+   "Dragon Anywhere"
+  ],
+  "answer": 1,
+  "why": "The built-in options are Windows Speech Recognition, Voice Control on macOS and iOS, and Voice Access on Android. Dragon Anywhere is standalone software, and Switch Control is for switch users."
+ },
+ {
+  "q": "Why are closed captions preferable to open captions?",
+  "options": [
+   "They are burned permanently into the video",
+   "They need no separate caption file at all",
+   "Users can show, hide and customize them",
+   "They always display in a larger font size"
+  ],
+  "answer": 2,
+  "why": "Closed captions can be hidden or shown by users and are preferable to open captions because they are customizable."
+ },
+ {
+  "q": "What does the BoK warn about using only automated or AI tools for captions?",
+  "options": [
+   "They open many chances for wrong translation",
+   "They cannot produce captions for live video",
+   "They hide the captions from screen readers",
+   "They break the licensing rules of WCAG itself"
+  ],
+  "answer": 0,
+  "why": "Relying only on automated tools and those relying only on AI creates many opportunities for an incorrect translation of spoken content."
+ },
+ {
+  "q": "A page quietly inserts new content by AJAX and nobody asked for it. What decides whether the user is notified?",
+  "options": [
+   "Whether the document title has changed or not",
+   "Its urgency and position relative to the user",
+   "The size of the AJAX response in kilobytes",
+   "Whether the browser fires a page load event"
+  ],
+  "answer": 1,
+  "why": "Spaced repeat from lesson 5. For passive loads a notice may not be needed. It can depend on the content's importance and urgency, and whether it was inserted above or below the user's current position."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>

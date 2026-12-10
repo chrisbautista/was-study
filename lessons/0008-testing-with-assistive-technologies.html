@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 8: What to look for when testing with AT</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/testing-checklists-by-user-group.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain Two C (with the end-user impact checklists) · about 20 minutes</p>
+<h1>What to look for when testing with AT</h1>
+<p class="why"><b>Why it matters:</b> this is the hands-on part of Domain Two. The BoK gives a checklist of things to look for per user group, and exam questions ask which check belongs to which group.</p>
+<p class="win"><b>Today's win:</b> for each of six user groups, name three checks that are specific to them.</p>
+
+<div data-listen>
+<h2>How to read this</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 52–56</a>. The BoK calls these "highlights of the types of things to look for", so they are not exhaustive. Many checks repeat across groups (keyboard access, focus order, page titles). Focus on what is <b>unique</b> to each group, shown in bold below.</p>
+
+<h2>1. Screen reader users</h2>
+<ul>
+<li>Alternatives exist for images and video.</li>
+<li>Semantic markup conveys what visual presentation conveys: headings, lists, tables, paragraphs.</li>
+<li>The order of content given to AT is meaningful, and usually follows the visual order.</li>
+<li>No instructions rely on sensory characteristics alone, such as shape, colour or placement.</li>
+<li>Auto-playing audio can be turned off. Moving or scrolling content can be stopped.</li>
+<li>Page titles describe topic or purpose.</li>
+<li>A way to bypass repeated content: skip links, landmarks, section headings.</li>
+<li>All functionality works by keyboard, with no keyboard trap. Focus order is logical, intuitive and predictable.</li>
+<li>Link text is descriptive, or can be worked out from its context.</li>
+<li><b>The correct language of the page is set,</b> so screen readers pronounce it properly.</li>
+<li>Error messages can be identified programmatically and are described in text.</li>
+<li><b>Role, name and value</b> of each interactive component (button, accordion, tab panel, carousel) are available and updated correctly.</li>
+<li><b>Dynamic status messages</b> are conveyed with live regions.</li>
+</ul>
+
+<h2>2. Keyboard and alternative input users</h2>
+<ul>
+<li>All functionality works by keyboard, no keyboard trap. A way to bypass repeated content. Logical focus order. <b>Easily visible focus indicator.</b></li>
+<li><b>Gestures:</b> multipoint or path-based gestures can be done with a single pointer, such as by activating a button.</li>
+<li><b>Up-events:</b> only up-events execute the function, or users can reverse or undo it.</li>
+<li><b>Motion:</b> for device or user motion there is an alternative control, such as a button. Motion activation can be disabled, to prevent accidental activation from tremors or spasms.</li>
+<li><b>Voice control:</b>
+<ul>
+<li>Interactive elements use native controls or proper ARIA, so speech commands can number them.</li>
+<li>Character key shortcuts can be turned off, remapped, or are active only on focus.</li>
+<li>There is no audio, or the audio can be turned off.</li>
+<li>The programmatic label matches the visual label.</li>
+</ul></li>
+</ul>
+
+<h2>3. Users with auditory disabilities</h2>
+<ul>
+<li>Videos have captions.</li>
+<li>Captions are accurate: automatic captioning errors are corrected.</li>
+<li>Transcripts are provided for audio-only content.</li>
+</ul>
+
+<h2>4. Users with low vision</h2>
+<ul>
+<li>No restriction to one display orientation, portrait or landscape.</li>
+<li>No colour alone to convey information.</li>
+<li>Sufficient contrast of text, and of non-text elements such as icons or input borders.</li>
+<li>Text resizes to 200%, and there is no loss of functionality when zooming to 200%.</li>
+<li>Real text instead of images of text.</li>
+<li>No two-dimensional scrolling: content adapts to browser or screen width.</li>
+<li>No loss of content or functionality when users change text spacing.</li>
+<li>Hover and focus content can be dismissed without changing focus, does not auto-close, and can be hovered over.</li>
+<li>Moving content can be stopped. Logical focus order. Easily visible focus indicator. Descriptive labels or instructions on inputs.</li>
+</ul>
+
+<h2>5. Users with cognitive or learning disabilities</h2>
+<ul>
+<li>Fields that collect user information have appropriate <b>autocomplete</b> attributes.</li>
+<li>Auto-playing audio can be turned off. Moving content can be stopped. <b>Session timeouts</b> can be turned off or adjusted.</li>
+<li>Page titles describe topic or purpose. Link text is descriptive. Headings and labels are descriptive.</li>
+<li><b>More than one way</b> to locate a page, such as navigation, search or a sitemap.</li>
+<li><b>No unexpected change of context</b> when a component receives focus (for example auto-submitting a form) or when a setting changes (for example checking a checkbox).</li>
+<li><b>Consistency:</b> navigation is positioned consistently, and components with the same function are identified consistently.</li>
+<li><b>Errors:</b> identified programmatically and described in text, with <b>error suggestions</b>. For legal and financial data, a mechanism for <b>error prevention</b>.</li>
+<li>Descriptive labels or instructions on inputs.</li>
+<li>A combination of icons and text.</li>
+</ul>
+
+<h2>6. Touch users</h2>
+<p>Not all touch device owners use touch. Others use voice commands, coupled Bluetooth keyboards or switch devices.</p>
+<ul>
+<li><b>Large touch targets</b> with adequate spacing between them.</li>
+<li>No restriction to one display orientation.</li>
+<li>Multipoint or path-based gestures can be done with a single pointer.</li>
+<li>Motion features have an alternative control and can be disabled.</li>
+<li><b>All desktop-width content and functionality</b> is also available on small touch screens, possibly via a menu.</li>
+<li>Text resizes to 200%, with no loss of functionality when zooming to 200%.</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Language of the page, pronunciation</th><td><b>Screen reader users</b></td></tr>
+<tr><th scope="row">Role, name, value of a carousel</th><td><b>Screen reader users</b></td></tr>
+<tr><th scope="row">Live regions for status messages</th><td><b>Screen reader users</b></td></tr>
+<tr><th scope="row">Only up-events, undo</th><td><b>Keyboard and alternative input</b></td></tr>
+<tr><th scope="row">Programmatic label matches visual label</th><td><b>Voice control</b></td></tr>
+<tr><th scope="row">Character key shortcuts</th><td><b>Voice control: off, remap or on focus</b></td></tr>
+<tr><th scope="row">Shake or tilt triggers a function</th><td><b>Alternative control, and can be disabled</b></td></tr>
+<tr><th scope="row">Automatic caption errors</th><td><b>Auditory: correct them</b></td></tr>
+<tr><th scope="row">200% resize, text spacing, non-text contrast</th><td><b>Low vision</b></td></tr>
+<tr><th scope="row">Autocomplete, session timeout, error prevention</th><td><b>Cognitive and learning</b></td></tr>
+<tr><th scope="row">Checkbox causes a context change</th><td><b>Cognitive: unexpected change of context</b></td></tr>
+<tr><th scope="row">Target size, desktop content on small screens</th><td><b>Touch users</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0008">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">Pick a checkout form. In three or four sentences, name one check for each of three different user groups that you would run on it, and say what a failure would look like.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">7. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>8. Mnemonics (ours)</h2>
+<ul>
+<li><b>Screen reader, L-R-L:</b> Language, Role-name-value, Live regions.</li>
+<li><b>Keyboard and voice, U-M-N-C-L:</b> Up-events, Motion alternative, Numbered by voice (native controls), Character shortcuts, Label match.</li>
+<li><b>Low vision, 200 and spacing:</b> 200% resize, text spacing, two kinds of contrast.</li>
+<li><b>Cognitive, A-S-M-C-E:</b> Autocomplete, Session timeouts, More than one way, Context changes, Errors (suggestions, prevention).</li>
+<li><b>Touch, T-D:</b> Targets big, Desktop content still there.</li>
+<li><b>Auditory:</b> captions that are right, transcripts for audio. Two ears, two checks.</li>
+</ul>
+
+<h2>9. Explain it simply (Feynman technique)</h2>
+<p>Testing for accessibility is like checking a shop for different visitors. For someone who cannot see, check that everything is labelled and announced, in the right language and order. For someone who uses only a keyboard or their voice, check they can reach and press everything, and that the names they speak match the names they see.</p>
+<p>For someone who cannot hear, check the videos have correct captions and the audio has a written version. For someone who sees a little, check things stay readable when enlarged. For someone who finds things hard to understand, check the shop is predictable, forgiving of mistakes and kind about time. For someone on a phone, check the buttons are big enough and everything is still there.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain Two C, pp. 52–56</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0007-compatibility-conformance-wcag-em.html"><small>Previous</small><span>Compatibility, conformance and WCAG-EM</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Which item is on the BoK's checklist for screen reader users?",
+  "options": [
+   "Touch targets are large and well spaced",
+   "The page language is set correctly",
+   "Text can be resized to 200% without loss",
+   "Session timeouts can be turned off"
+  ],
+  "answer": 1,
+  "why": "The screen reader list includes: the correct language of the page is set so that screen readers pronounce it properly."
+ },
+ {
+  "q": "For a carousel, accordion or tab panel, what should screen reader users get?",
+  "options": [
+   "Role, name and value, updated correctly",
+   "Contrast ratio and text spacing settings",
+   "Autocomplete and error prevention hints",
+   "Target size and spacing between targets"
+  ],
+  "answer": 0,
+  "why": "The role, name and value of each interactive component, such as a button, an accordion, a tab panel or a carousel, are available and updated correctly."
+ },
+ {
+  "q": "How should dynamic status messages reach screen reader users?",
+  "options": [
+   "Through a banner that fades after seconds",
+   "Through a pop-up dialog that always opens",
+   "Through a tooltip that shows on hover",
+   "Through ARIA live regions on the page"
+  ],
+  "answer": 3,
+  "why": "Dynamic status messages and updates are conveyed to screen readers using live regions."
+ },
+ {
+  "q": "Which is a check for keyboard and alternative input users?",
+  "options": [
+   "Text can be resized to 200% without loss",
+   "Error suggestions are available to the user",
+   "Only up-events run it, or undo is possible",
+   "Videos have captions that are accurate"
+  ],
+  "answer": 2,
+  "why": "Only up-events execute the function, or users can reverse or undo that function."
+ },
+ {
+  "q": "For voice control users, what should match?",
+  "options": [
+   "The page title and the visible main heading",
+   "The programmatic label and the visual label",
+   "The caption text and the soundtrack audio",
+   "The link text and the web address it opens"
+  ],
+  "answer": 1,
+  "why": "The programmatic label matches the visual label (voice control), so people can say the label they see."
+ },
+ {
+  "q": "How should character key shortcuts behave for voice control users?",
+  "options": [
+   "Are announced aloud on every key press",
+   "Are limited to the first twelve keys only",
+   "Can be turned off, remapped, or focus-only",
+   "Are shown in an on-screen legend always"
+  ],
+  "answer": 2,
+  "why": "Character key shortcuts can be turned off, remapped or are only active on focus, to reduce accidental activation when using voice control."
+ },
+ {
+  "q": "Why use native controls or proper ARIA mark-up for speech users?",
+  "options": [
+   "So voice can number them for activation",
+   "So they load faster on slow connections",
+   "So they appear in the site's sitemap file",
+   "So they print correctly on paper copies"
+  ],
+  "answer": 0,
+  "why": "Interactive elements implemented with native controls or proper ARIA mark-up can be numbered via speech command for activation."
+ },
+ {
+  "q": "A feature runs when the user shakes the device. What should exist?",
+  "options": [
+   "A louder audio cue when it triggers",
+   "A longer session timeout setting option",
+   "A caption that describes the shake event",
+   "An alternative control, such as a button"
+  ],
+  "answer": 3,
+  "why": "For functionality operated by device motion or user motion, there is an alternative user interface control (for example clicking a button), and motion activation can be disabled to prevent accidental activation from tremors or spasms."
+ },
+ {
+  "q": "A feature needs multipoint or path-based gestures. What must be possible?",
+  "options": [
+   "Operating it only with two fingers",
+   "Operating it with a single pointer",
+   "Operating it after a long press only",
+   "Operating it with a mouse wheel only"
+  ],
+  "answer": 1,
+  "why": "Functionality that uses multipoint or path-based gestures can be operated with a single pointer, for example by activating a button."
+ },
+ {
+  "q": "What does the BoK say to check about automatic captions?",
+  "options": [
+   "That captions are shown only for live video",
+   "That captions replace the need for any transcript",
+   "Errors are corrected so captions are accurate",
+   "That captions use the largest available font"
+  ],
+  "answer": 2,
+  "why": "Videos have captions, and the captions are accurate: automatic captioning errors are corrected."
+ },
+ {
+  "q": "What is expected for audio-only content, for users with auditory disabilities?",
+  "options": [
+   "Audio description",
+   "A looping background track",
+   "Auto-play with volume controls",
+   "Transcripts of the audio"
+  ],
+  "answer": 3,
+  "why": "Transcripts are provided for audio-only content."
+ },
+ {
+  "q": "What is checked about text size for users with low vision?",
+  "options": [
+   "Text is at least 24 px by default",
+   "Text resizes to 500% in the browser",
+   "Text resizes to 200% with nothing lost",
+   "Text size is locked by the page design"
+  ],
+  "answer": 2,
+  "why": "Text can be resized to 200%, and there is no loss of functionality when zooming up to 200%."
+ },
+ {
+  "q": "Which contrast checks does the BoK list for low vision users?",
+  "options": [
+   "Text only, since graphics are just decoration",
+   "Background images and video frames, nothing more",
+   "Focus indicators on dark themes, nothing else",
+   "Text and non-text parts such as icons, borders"
+  ],
+  "answer": 3,
+  "why": "Both sufficient contrast of text and sufficient contrast of non-text elements, for example icons or borders of input fields."
+ },
+ {
+  "q": "What should happen when a user changes text spacing?",
+  "options": [
+   "The layout must stay pixel-identical",
+   "No loss of content or functionality",
+   "The text is converted into page images",
+   "The page resets the spacing to defaults"
+  ],
+  "answer": 1,
+  "why": "There is no loss of content or functionality when users change text spacing."
+ },
+ {
+  "q": "Which is required of content that appears on hover and focus?",
+  "options": [
+   "It closes on its own after five seconds",
+   "It vanishes when the pointer moves onto it",
+   "It appears only for mouse users",
+   "It can be dismissed without moving focus"
+  ],
+  "answer": 3,
+  "why": "Content appearing on hover and focus can be dismissed without changing focus, does not auto-close, and can be hovered over."
+ },
+ {
+  "q": "Which item is on the checklist for cognitive and learning disabilities?",
+  "options": [
+   "Autocomplete on user-information fields",
+   "Captions are accurate and corrected",
+   "Multipoint gestures work with a single pointer",
+   "Text can be resized to 200% without loss"
+  ],
+  "answer": 0,
+  "why": "Input fields collecting information about the user are marked up with appropriate autocomplete attributes to help users fill in data."
+ },
+ {
+  "q": "A user checks a checkbox that changes part of the page. What does the BoK expect?",
+  "options": [
+   "No unexpected change of context",
+   "Focus moves to the changed region",
+   "The form submits so changes are saved",
+   "A new window opens to show the result"
+  ],
+  "answer": 0,
+  "why": "No user interface component causes an unexpected change of context when the user changes its setting, for example when a checkbox is checked."
+ },
+ {
+  "q": "What applies when users handle legal or financial data?",
+  "options": [
+   "A session timeout of under one minute",
+   "A mechanism for error prevention exists",
+   "Error messages are shown in colour only",
+   "Autocomplete is switched off for safety"
+  ],
+  "answer": 1,
+  "why": "When handling legal and financial data, a mechanism for error prevention is available."
+ },
+ {
+  "q": "How must desktop content and functionality appear on small touch screens?",
+  "options": [
+   "Replaced by a separate simplified app",
+   "Limited to the three most-used features",
+   "Also available, possibly via a menu",
+   "Shown in a fixed sidebar and nowhere else"
+  ],
+  "answer": 2,
+  "why": "All content or functionality available at desktop viewport widths is also available on small touch screens, possibly via a menu."
+ },
+ {
+  "q": "Which item is on the checklist for touch users?",
+  "options": [
+   "Large touch targets with adequate spacing",
+   "Captions are accurate and corrected",
+   "Error suggestions are available to the user",
+   "Session timeouts can be turned off"
+  ],
+  "answer": 0,
+  "why": "Large touch target size and adequate spacing between touch targets."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 7: Compatibility, conformance and WCAG-EM</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/compatibility-and-conformance.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain Two A and B · about 20 minutes</p>
+<h1>Compatibility, conformance and WCAG-EM</h1>
+<p class="why"><b>Why it matters:</b> Domain Two is 40% of the exam. It starts with how you judge a page: which tools to pair, what counts as a failure, and how a conformance audit runs.</p>
+<p class="win"><b>Today's win:</b> name the recommended screen reader and browser pairs, state the five conformance requirements, and put the WCAG-EM steps in order.</p>
+
+<div data-listen>
+<h2>1. Interoperability and compatibility (2A)</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 44–46</a>.</p>
+<ul>
+<li>When evaluating, look for design aspects that cause problems for the methods, technologies or strategies people with disabilities use (see Domain One H). Some requirements, such as keyboard support, serve several user groups at once.</li>
+<li><b>Functional performance statements</b> (EN 301 549 clause 4 and Annex B) are 11 requirement categories:
+<ul>
+<li>Usage without vision</li>
+<li>Usage with limited vision</li>
+<li>Usage without perception of colour</li>
+<li>Usage without hearing</li>
+<li>Usage with limited hearing</li>
+<li>Usage without vocal capability</li>
+<li>Usage with limited manipulation or strength</li>
+<li>Usage with limited reach</li>
+<li>Minimise photosensitive seizure triggers</li>
+<li>Usage with limited cognition</li>
+<li>Privacy</li>
+</ul></li>
+<li>They are <b>not distinct user groups</b>, but specific functional requirements. A sighted user with limited vision who also uses a screen reader needs zoom, good contrast and the programmatic access of "Usage without vision" together.</li>
+<li>Not all screen reader, browser and operating system combinations work equally well. <b>Test with at least two screen readers.</b> Among the most used are JAWS, NVDA and VoiceOver.</li>
+</ul>
+<table>
+<caption>Recommended combinations</caption>
+<thead><tr><th>Platform</th><th>Pair</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td><ul><li>JAWS and Chrome</li><li>NVDA and Firefox, or NVDA and Chrome</li><li>Narrator and Edge</li></ul></td></tr>
+<tr><th scope="row">macOS</th><td>VoiceOver and Safari</td></tr>
+<tr><th scope="row">iOS</th><td>VoiceOver and Safari</td></tr>
+<tr><th scope="row">Android</th><td>TalkBack and Chrome</td></tr>
+</tbody>
+</table>
+<p>The BoK also lists ChromeVox for ChromeOS on Chromebooks.</p>
+
+<h2>2. Guidelines, conformance and WCAG-EM (2B)</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 47–51</a>.</p>
+<h3>Failure or bad practice?</h3>
+<ul>
+<li>Name the standard you test against, then separate <b>true failures</b> of its normative requirements from poor design decisions that do not fail it. A poor decision may fail a different standard or level, or just be bad practice.</li>
+<li>Map each issue to one Success Criterion. Example: <b>2.4.6</b> says headings and labels, when used, must be descriptive. <b>1.3.1</b> says they must be correctly marked up. Labels not provided at all is a <b>3.3.2</b> problem.</li>
+</ul>
+<h3>Target level</h3>
+<ul>
+<li>Laws, customers, policies or goals set the guidelines and level. With no specific requirement, follow the <b>latest version of WCAG</b>.</li>
+<li>WCAG 2.1 has 12 more criteria than 2.0 at A and AA (cognitive disabilities, touch interfaces, screen orientation). WCAG 2.2 added 9: 2 at A, 4 at AA, 3 at AAA.</li>
+<li>EN 301 549 refers to WCAG in clauses 9 (Web), 10 (Documents) and 11 (Software), and adds <b>38 more requirements</b> for web content (Annex A, Table A.1).</li>
+</ul>
+<h3>The five conformance requirements</h3>
+<ul>
+<li>Conformance is <b>pass or fail</b>. Any one violated criterion means not conformant. A strict claim is tied to individual pages shown to conform, not to the site. Tests usually sample pages.</li>
+<li><b>1. Conformance level:</b> all criteria at the level and below are met (AA means all A and AA), or a conforming alternate version is provided. That version must meet the level, be equivalent in content and function and up to date, and be reachable accessibly.</li>
+<li><b>2. Full pages:</b> no excluding parts of a page.</li>
+<li><b>3. Complete processes:</b> every page in a process conforms.</li>
+<li><b>4. Only accessibility-supported ways of using technologies:</b> otherwise also provide a supported way.</li>
+<li><b>5. Non-interference:</b> unsupported or non-conforming content must not block the rest of the page. The whole page must meet 1.4.2 Audio Control, 2.1.2 No Keyboard Trap, 2.3.1 Three Flashes or Below Threshold and 2.2.2 Pause, Stop, Hide.</li>
+</ul>
+<h3>WCAG-EM</h3>
+<ul>
+<li>W3C's methodology for auditing a website. It covers the scope and the representative sample, but gives <b>no details on evaluating content</b> against each criterion. Auditors need deep WCAG and AT knowledge. Conformance can still only be declared per page.</li>
+<li>Five steps, in order:
+<ol>
+<li><b>Define the scope:</b> what is included, the goal, the level (A, AA, AAA).</li>
+<li><b>Explore the website:</b> key pages and functions, content types, required technologies.</li>
+<li><b>Select a representative sample:</b> structured and random pages when testing everything is not feasible.</li>
+<li><b>Evaluate the selected sample:</b> successes and failures, accessibility support, record the steps.</li>
+<li><b>Report the findings:</b> aggregate, make evaluation statements, calculate overall scores.</li>
+</ol></li>
+<li>The WCAG-EM Report Tool produces a structured report and guides you through the steps.</li>
+</ul>
+<h3>Gaps in WCAG</h3>
+<p>The BoK lists eight areas where WCAG 2.2 could do more:</p>
+<ul>
+<li><b>Pseudomotion:</b> effects that mimic motion, like optical illusions. They can harm people with vestibular disorders, migraines or epilepsy.</li>
+<li><b>Contrast for colour-blind users:</b> use patterns or textures, not colour alone.</li>
+<li><b>Contrast and font weight or size:</b> weight is not addressed, size only broadly.</li>
+<li><b>Ornate fonts:</b> hard for dyslexia or visual impairments.</li>
+<li><b>Cognitive load:</b> simpler navigation and language, less density.</li>
+<li><b>Personalization, customization, theming:</b> personalization is system-driven, customization is manual by the user, and themes give defaults for types of disability (for example no red and green, no justification or italics, no neon colours or motion).</li>
+<li><b>Consistent layout</b> across pages.</li>
+<li><b>Voice interaction:</b> clear instructions and alternatives for non-standard speech.</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Eleven categories, privacy included</th><td><b>Functional performance statements</b></td></tr>
+<tr><th scope="row">Zoom, contrast and screen reader together</th><td><b>Needs overlap, not separate groups</b></td></tr>
+<tr><th scope="row">How many screen readers to test?</th><td><b>At least two</b></td></tr>
+<tr><th scope="row">Narrator</th><td><b>Edge</b></td></tr>
+<tr><th scope="row">NVDA</th><td><b>Firefox or Chrome</b></td></tr>
+<tr><th scope="row">VoiceOver (macOS or iOS)</th><td><b>Safari</b></td></tr>
+<tr><th scope="row">TalkBack</th><td><b>Chrome</b></td></tr>
+<tr><th scope="row">No law or policy sets the standard</th><td><b>Latest WCAG</b></td></tr>
+<tr><th scope="row">Bad design but no criterion fails</th><td><b>Not a true failure</b></td></tr>
+<tr><th scope="row">12 extra over 2.0, touch and orientation</th><td><b>WCAG 2.1</b></td></tr>
+<tr><th scope="row">38 additional requirements</th><td><b>EN 301 549 Annex A</b></td></tr>
+<tr><th scope="row">Alternate version</th><td><b>Meets level, equivalent, current, accessible</b></td></tr>
+<tr><th scope="row">Scope, explore, sample, evaluate, report</th><td><b>WCAG-EM</b></td></tr>
+<tr><th scope="row">No details on judging each criterion</th><td><b>WCAG-EM limit</b></td></tr>
+<tr><th scope="row">Optical illusions</th><td><b>Pseudomotion</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0007">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">You are asked to audit a 200-page site for WCAG AA. In three or four sentences, walk through the five WCAG-EM steps and name two screen reader and browser pairs you would test with.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">3. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>4. Mnemonics (ours)</h2>
+<ul>
+<li><b>Pairs, J-N-N-V-V-T:</b> JAWS+Chrome, NVDA+Firefox or Chrome, Narrator+Edge, VoiceOver+Safari (Mac and iPhone), TalkBack+Chrome. Windows-made Narrator goes with Windows-made Edge. Apple goes with Apple. Google goes with Google.</li>
+<li><b>Five steps, S-E-S-E-R:</b> "Some Eager Students Examine Reports": Scope, Explore, Sample, Evaluate, Report.</li>
+<li><b>Five requirements, L-F-P-S-N:</b> Level, Full pages, Processes, Supported, Non-interference. "Lazy Foxes Prefer Sleeping Naps."</li>
+<li><b>Non-interference criteria:</b> Audio, Keyboard trap, Flashes, Pause. A-K-F-P: "A Kitten Flips Pancakes."</li>
+<li><b>2.4.6 / 1.3.1 / 3.3.2:</b> descriptive (2.4.6), marked up (1.3.1), present at all (3.3.2).</li>
+</ul>
+
+<h2>5. Explain it simply (Feynman technique)</h2>
+<p>Checking a website is like checking a building for wheelchair access. First decide which rulebook you use. Then check each rule: a door is either wide enough or it is not. A hallway that looks ugly but passes every rule is not a failure of the rulebook, it is just ugly.</p>
+<p>You cannot check every room in a huge building, so you choose a fair sample: first say what you are checking, walk around to see what is there, pick the rooms, test them, and write the report. And because different helpers (screen readers) work better with different doors (browsers), you try a few pairs, at least two helpers.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain Two A and B, pp. 44–51</a>. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0006-strategies-of-persons-with-disabilities.html"><small>Previous</small><span>How people with disabilities use the web</span></a><a href="0008-testing-with-assistive-technologies.html" class="nx"><small>Next</small><span>What to look for when testing with AT</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Which is one of the EN 301 549 functional performance statements?",
+  "options": [
+   "Usage without a stable connection",
+   "Usage with limited device battery",
+   "Usage without a pointing device",
+   "Usage without perception of colour"
+  ],
+  "answer": 3,
+  "why": "The statements are: without vision, with limited vision, without perception of colour, without hearing, with limited hearing, without vocal capability, with limited manipulation or strength, with limited reach, minimise photosensitive seizure triggers, with limited cognition, and privacy."
+ },
+ {
+  "q": "What does the BoK say about the functional performance categories?",
+  "options": [
+   "They are requirements, not distinct user groups",
+   "They are separate user groups with no overlap",
+   "They apply only to people using assistive tech",
+   "They replace the three WCAG conformance levels"
+  ],
+  "answer": 0,
+  "why": "These categories are not meant to portray distinct user groups, but specific functional requirements. Some users need several at the same time."
+ },
+ {
+  "q": "A sighted user with limited vision also uses a screen reader. Which needs apply together?",
+  "options": [
+   "Braille output, captions and switch access",
+   "Zoom, good contrast and programmatic access",
+   "Sign language video and audio description",
+   "Speech input, eye tracking and autofill"
+  ],
+  "answer": 1,
+  "why": "Such a user simultaneously requires zoom, good contrast, and the programmatic access encapsulated in Usage without vision."
+ },
+ {
+  "q": "How many screen readers does the BoK say to test with, at minimum?",
+  "options": [
+   "Exactly one, the most popular",
+   "Five, one for every major browser",
+   "At least two of the common ones",
+   "All screen readers on the market"
+  ],
+  "answer": 2,
+  "why": "Not all combinations work equally well, so it is recommended to perform tests with at least two screen readers. Among the most used are JAWS, NVDA and VoiceOver."
+ },
+ {
+  "q": "Which browser pairs with Narrator in the BoK's recommended combinations?",
+  "options": [
+   "Google Chrome",
+   "Microsoft Edge",
+   "Mozilla Firefox",
+   "Apple Safari"
+  ],
+  "answer": 1,
+  "why": "The recommended Windows combinations are JAWS and Chrome, NVDA and Firefox or Chrome, and Narrator and Edge. Spaced repeat from the diagnostic."
+ },
+ {
+  "q": "Which combination does the BoK recommend on iOS?",
+  "options": [
+   "VoiceOver and Safari",
+   "TalkBack and Chrome",
+   "VoiceOver and Chrome",
+   "Narrator and Safari"
+  ],
+  "answer": 0,
+  "why": "iOS: VoiceOver and Safari. macOS is also VoiceOver and Safari, and Android is TalkBack and Chrome."
+ },
+ {
+  "q": "Which separates a true accessibility failure from a poor design choice?",
+  "options": [
+   "A true failure is anything that users dislike",
+   "A true failure appears on more than one page",
+   "A true failure fails some other, unrelated standard",
+   "A true failure violates the applicable standard"
+  ],
+  "answer": 3,
+  "why": "Evaluators distinguish true failures of the normative standard from poor design decisions that do not fail the applicable requirements, even if they fail a different standard or level, or are bad practice."
+ },
+ {
+  "q": "A project has no laws or policies setting a standard. What does the BoK recommend?",
+  "options": [
+   "Follow the latest published version of WCAG",
+   "Follow WCAG 2.0 as the stable baseline",
+   "Follow only EN 301 549 for everything",
+   "Skip conformance and test with users only"
+  ],
+  "answer": 0,
+  "why": "If the project is not subject to specific legislation or policies, the recommendation is to follow the latest version of WCAG."
+ },
+ {
+  "q": "What do the 12 extra criteria in WCAG 2.1 (over 2.0) relate to?",
+  "options": [
+   "Captions, audio description, sign language video",
+   "Cognitive needs, touch devices, screen orientation",
+   "Keyboard access, focus order, and page titles",
+   "Language of page, parsing, and error prevention"
+  ],
+  "answer": 1,
+  "why": "WCAG 2.1 has 12 more Success Criteria than 2.0 at Level A and AA. They relate to cognitive disabilities, touch interface devices, and screen orientation."
+ },
+ {
+  "q": "WCAG 2.2 added 9 Success Criteria. How many are at Level AA?",
+  "options": [
+   "2 criteria",
+   "3 criteria",
+   "4 criteria",
+   "5 criteria"
+  ],
+  "answer": 2,
+  "why": "WCAG 2.2 added 9 new criteria: 2 at Level A, 4 at Level AA and 3 at Level AAA. Spaced repeat from lesson 2."
+ },
+ {
+  "q": "How many additional web requirements does EN 301 549 add beyond WCAG (Annex A, Table A.1)?",
+  "options": [
+   "38 requirements",
+   "12 requirements",
+   "9 requirements",
+   "50 requirements"
+  ],
+  "answer": 0,
+  "why": "EN 301 549 refers directly to WCAG in clauses 9, 10 and 11 and contains 38 additional requirements applicable to web content."
+ },
+ {
+  "q": "A strict WCAG conformance claim is tied to what?",
+  "options": [
+   "The whole site once a sample passes",
+   "The organization's accessibility policy",
+   "Pages shown to conform, not the whole site",
+   "Each assistive technology that was tested"
+  ],
+  "answer": 2,
+  "why": "A conformance test typically uses a representative sample of pages, and a strict conformance claim is tied to individual pages that have been shown to conform, not to the overall site."
+ },
+ {
+  "q": "To conform at Level AA, what must a page meet?",
+  "options": [
+   "Only the Level AA criteria",
+   "All Level A, AA and AAA criteria",
+   "A majority of criteria at each level",
+   "All Level A and Level AA criteria"
+  ],
+  "answer": 3,
+  "why": "To conform to Level AA the page must meet all Success Criteria at Level A and AA. If a single requirement fails, the page cannot be declared conformant."
+ },
+ {
+  "q": "What must a conforming alternate version be?",
+  "options": [
+   "A simplified summary of the main page content",
+   "Equivalent in content and function, and current",
+   "A downloadable PDF version of the whole page",
+   "A copy with fewer functions that loads faster"
+  ],
+  "answer": 1,
+  "why": "It must meet all requirements at the designated level, be equivalent in content and functions and up to date, and be accessible in an accessible way."
+ },
+ {
+  "q": "What is the correct order of WCAG-EM's first three steps?",
+  "options": [
+   "Explore the site, define scope, select a sample",
+   "Define scope, select a sample, explore the site",
+   "Define scope, explore the site, select a sample",
+   "Select a sample, define scope, explore the site"
+  ],
+  "answer": 2,
+  "why": "The five steps are: define the scope, explore the website, select a representative sample, evaluate the selected sample, report the findings. Spaced repeat from the diagnostic."
+ },
+ {
+  "q": "What does WCAG-EM not provide?",
+  "options": [
+   "A procedure for selecting a representative sample",
+   "Guidance on establishing the scope of evaluation",
+   "A way to report and summarize evaluation findings",
+   "Details on judging content against each criterion"
+  ],
+  "answer": 3,
+  "why": "It focuses on scope and creating a representative sample. It does not provide details on the actual evaluation of content against the Success Criteria, so auditors need deep WCAG and AT knowledge."
+ },
+ {
+  "q": "Which criterion says headings and labels, if used, must be descriptive?",
+  "options": [
+   "2.4.6 Headings and Labels",
+   "1.3.1 Info and Relationships",
+   "3.3.2 Labels or Instructions",
+   "2.4.2 Page Titled"
+  ],
+  "answer": 0,
+  "why": "2.4.6 mandates that if a page uses headings and labels, they must be descriptive. 1.3.1 covers correct mark-up, and a missing label is a 3.3.2 problem."
+ },
+ {
+  "q": "What is pseudomotion, listed as a gap in WCAG?",
+  "options": [
+   "Motion that is triggered by device movement sensors",
+   "Effects that mimic motion, like optical illusions",
+   "Auto-playing video that users cannot stop or pause",
+   "Animation that keeps running for over five seconds"
+  ],
+  "answer": 1,
+  "why": "WCAG focuses on reducing motion but does not account for pseudomotion: visual effects that mimic motion, such as optical illusions. These can harm users with vestibular disorders, migraines or epilepsy."
+ },
+ {
+  "q": "How does the BoK distinguish personalization from customization?",
+  "options": [
+   "Personalization is manual, customization is system-driven",
+   "Personalization is for text, customization is for color",
+   "Personalization is system-driven, customization is manual",
+   "Personalization needs an extension, customization does not"
+  ],
+  "answer": 2,
+  "why": "Personalization typically refers to system-driven adjustments based on user preferences. Customization lets users modify the interface manually to meet their requirements."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>

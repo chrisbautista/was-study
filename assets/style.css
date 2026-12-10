@@ -97,6 +97,11 @@ button.opt:disabled{cursor:default}
 .score ul,.score ol{font-weight:400;padding-left:1.25rem}
 .score li{margin:.4rem 0}
 .score button{margin-left:.75rem}
+.score .copy{position:relative;display:inline-block;margin-left:.5rem;vertical-align:middle}
+.score .copy-button{margin:0;min-width:2.5rem;min-height:2.5rem;display:inline-grid;place-items:center;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:6px;cursor:pointer;padding:0}
+.score .copy-button:hover{background:var(--paper)}
+.score .copy-button[data-copied]{border-style:double}
+.score .tip{position:absolute;inset-inline-start:100%;top:50%;transform:translateY(-50%);margin-left:.5rem;white-space:nowrap;font:600 .9rem var(--ui)}
 
 /* buttons */
 .sec,.go{font:600 .95rem var(--ui);border-radius:6px;min-height:2.5rem;cursor:pointer}
