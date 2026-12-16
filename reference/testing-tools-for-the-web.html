@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Testing tools for the web cheat sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<nav class="nav" aria-label="Reference navigation"><a href="../index.html">Index</a><a href="acronyms.html">Acronyms</a></nav>
+<p class="kicker">Reference · WAS Domain Two D and H</p>
+<h1>Testing tools for the web</h1>
+<p class="lede">Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 57–61 and 72–73</a>. From <a href="../lessons/0009-testing-tools-for-the-web.html">lesson 9</a>.</p>
+<h2>ACT Rules</h2>
+<ul>
+<li>Written by the ACT Task Force, a subset of the AGWG. The Community Group is tool vendors, test authors and test experts.</li>
+<li>For people who design tests and methodologies.</li>
+<li>Non-normative: not required to determine conformance.</li>
+<li>They check for failures. A pass means only that no error covered by that rule was found.</li>
+</ul>
+<h2>Automated tools</h2>
+<table>
+<thead><tr><th>Strengths</th><th>Limits</th></tr></thead>
+<tbody><tr>
+<td><ul><li>Fast</li><li>Repeatable across the life cycle</li><li>Measure improvement over time</li><li>Reveal semantic errors in complex code</li></ul></td>
+<td><ul><li>Cannot determine conformance</li><li>False positives and omissions</li><li>May ignore page context</li><li>Limited on dynamic changes</li><li>Alt text: presence yes, adequacy no</li></ul></td>
+</tr></tbody></table>
+<h2>Kinds of tool</h2>
+<table>
+<thead><tr><th>Kind</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Site-wide scanning</th><td>AMP, Tenon.io, WAVE API, WorldSpace Comply, Sort site</td></tr>
+<tr><th scope="row">Server-based analysis</th><td>AIM Report, SiteImprove Accessibility</td></tr>
+<tr><th scope="row">Browser, one page at a time</th><td>axe add-on, Lighthouse, WAVE add-on, MS Accessibility Insights, AInspector, ANDI, ARC Platform, bookmarklets</td></tr>
+<tr><th scope="row">Unit and integration testing</th><td>axe API, Tenon API</td></tr>
+<tr><th scope="row">EU monitoring</th><td>Access Monitor (PT), BOSA Accessibility Checker (BE), Observatorio de Accesibilidad Web (ES)</td></tr>
+<tr><th scope="row">Guided manual testing</th><td>Accessibility Insights for Web, ARC Platform, Axe Auditor, JAWS Inspect</td></tr>
+<tr><th scope="row">Accessibility API viewers</th><td>Accessibility Viewer (Windows), Xcode Accessibility Inspector (macOS)</td></tr>
+<tr><th scope="row">Simulators</th><td>Color Oracle, No Coffee</td></tr>
+<tr><th scope="row">Single-purpose</th><td>Headings Map, PEAT, Contrast Checker, Colour Contrast Analyser</td></tr>
+</tbody></table>
+<p><a href="acronyms.html">Acronyms</a></p>
+</main><script src="../assets/prefs.js"></script></body></html>

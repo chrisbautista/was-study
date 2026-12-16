@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 9: Testing tools for the web</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/testing-tools-for-the-web.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain Two D (and H, which repeats D's tool lists) · about 20 minutes</p>
+<h1>Testing tools for the web</h1>
+<p class="why"><b>Why it matters:</b> Domain Two is 40% of the exam, and this is where it asks what automated tools can and cannot prove. Two of your open diagnostic misses live here: what passing an ACT Rule shows, and why automation cannot judge alt text.</p>
+<p class="win"><b>Today's win:</b> say what a passing automated test does and does not prove, and place any listed tool in its category.</p>
+
+<div data-listen>
+<h2>How to read this</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 57–61</a> (Domain Two D). Domain Two H on pp. 72–73 repeats the same study tasks and adds the manual-tool lists. Tool names are examples, and the BoK says they are not an IAAP endorsement. Learn the categories first, then one or two tools in each.</p>
+
+<h2>1. ACT Rules</h2>
+<p>ACT stands for Accessibility Conformance Testing (expansion from general knowledge, not spelled out in the BoK passage).</p>
+<ul>
+<li>The <b>ACT Rules Community Group</b> is made up of tool vendors, test procedure authors and accessibility test experts. It aims to harmonise how WCAG and WAI-ARIA are interpreted for testing, so results are more consistent.</li>
+<li>The <b>ACT Task Force</b> is a subset of the Accessibility Guidelines Working Group (AGWG). It authors the rules for publication.</li>
+<li>Rules are intended for <b>people who design tests and methodologies</b>, not for content creators, developers or people using testing tools.</li>
+<li>ACT Rules are <b>not required</b> for determining conformance. They are non-normative. Conformance is decided from the normative text of the Success Criteria.</li>
+<li>Rules <b>check for failures</b>. Content with a failure does not meet the requirement.</li>
+<li><b>Passing a rule is weak evidence.</b> It only means no error addressed by that rule was found. A rule tests one aspect, and a Success Criterion usually has several.</li>
+<li>Example: "Form field has non-empty accessible name" is an atomic rule for 4.1.2 Name, Role, Value. It does not check that the name makes sense.</li>
+</ul>
+
+<h2>2. Automated testing tools</h2>
+<ul>
+<li>No tool finds every issue, and automated tools <b>cannot determine conformance</b>. Conformance testing combines automated and manual testing.</li>
+<li>Strengths:
+<ul>
+<li>Faster identification of issues.</li>
+<li>Reveal semantic errors in complex code that are hard to spot by hand.</li>
+<li>Can be run repeatedly within the product lifecycle, with quick results and a measure of improvement over time.</li>
+</ul></li>
+<li>Limits:
+<ul>
+<li><b>False positives:</b> an issue is reported that, on closer inspection, is not a WCAG violation.</li>
+<li><b>Omissions:</b> the BoK names them next to false positives without defining them. Our reading: real issues the tool does not report.</li>
+<li>They analyze code but may not take the context of the page into account.</li>
+<li>They are limited when the page changes dynamically through user interaction.</li>
+</ul></li>
+<li><b>Alt text example:</b> a tool can check that an alt attribute is there. Only a human can decide whether the text is adequate for the image.</li>
+<li>Considerations when choosing a tool:
+<ul>
+<li>Which phase of the software development life cycle you test in.</li>
+<li>Whether tests should run repeatedly.</li>
+<li>Who runs the test: designer, developer, content author, QA, individual, team or company.</li>
+<li>The auditor's level of expertise, because automated findings need human interpretation.</li>
+</ul></li>
+<li>An auditor needs skill in interpreting automatic results, spotting false positives and omissions, and involving people with disabilities in evaluation.</li>
+</ul>
+
+<h2>3. Kinds of tool (examples from the BoK)</h2>
+<table>
+<thead><tr><th>Kind</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Site-wide scanning and reporting</th><td><ul><li>AMP, Tenon.io (Level Access)</li><li>WAVE API (WebAIM)</li><li>WorldSpace Comply (Deque)</li><li>Sort site (PowerMapper)</li></ul></td></tr>
+<tr><th scope="row">Server-based page analysis</th><td><ul><li>Accessibility IMpact (AIM) Report (WebAIM)</li><li>SiteImprove Accessibility</li></ul></td></tr>
+<tr><th scope="row">Browser-based developer or QA tools, one page at a time</th><td><ul><li>axe browser add-on, Google Chrome Lighthouse</li><li>WAVE browser add-on, MS Accessibility Insights</li><li>AInspector for Firefox, ANDI, ARC Platform</li><li>Bookmarklets</li></ul></td></tr>
+<tr><th scope="row">Unit testing during development, and integration testing before deployment</th><td><ul><li>axe API (integrates with Selenium and others)</li><li>Tenon API</li></ul></td></tr>
+<tr><th scope="row">Automated scanning for EU monitoring</th><td><ul><li>Access Monitor (Portuguese government)</li><li>BOSA Accessibility Checker (Belgian government)</li><li>Observatorio de Accesibilidad Web (Spanish government)</li></ul></td></tr>
+<tr><th scope="row">Guided manual testing based on heuristics (Domain Two H)</th><td><ul><li>Accessibility Insights for Web, ARC Platform, Axe Auditor</li><li>JAWS Inspect (Freedom Scientific)</li></ul></td></tr>
+<tr><th scope="row">Accessibility API viewers (H)</th><td><ul><li>Accessibility Viewer (Windows)</li><li>Xcode Accessibility Inspector (macOS)</li></ul></td></tr>
+<tr><th scope="row">Simulators (H)</th><td><ul><li>Color Oracle: colourblindness</li><li>No Coffee: low vision and other conditions</li></ul></td></tr>
+<tr><th scope="row">Single-purpose tools (H)</th><td><ul><li>Headings Map</li><li>PEAT: photosensitive epilepsy analysis</li><li>Contrast Checker (WebAIM), Colour Contrast Analyser</li></ul></td></tr>
+</tbody>
+</table>
+<p>The BoK's study tasks for D also ask you to know the keyboard and screen reader way to operate ARIA custom widgets, standard keystrokes for native HTML controls, and how to inspect source in the browser's built-in developer tools. They are not quizzed in this lesson. The keystroke and widget detail belongs with Domain Two F, which is still to come.</p>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">A page passes an ACT Rule</th><td><b>Only that rule's error was not found</b></td></tr>
+<tr><th scope="row">Must ACT Rules be used for conformance?</th><td><b>No: non-normative</b></td></tr>
+<tr><th scope="row">Tool says alt text exists</th><td><b>A human judges adequacy</b></td></tr>
+<tr><th scope="row">Issue reported, then found not to be a violation</th><td><b>False positive</b></td></tr>
+<tr><th scope="row">Real issue not reported</th><td><b>Omission (our reading)</b></td></tr>
+<tr><th scope="row">Same API in unit and integration tests</th><td><b>axe API or Tenon API</b></td></tr>
+<tr><th scope="row">Open source monitoring used by a government</th><td><b>EU monitoring tools</b></td></tr>
+<tr><th scope="row">Colourblindness or epilepsy</th><td><b>Color Oracle (simulator) or PEAT (single-purpose)</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0009">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A scan of your product reports zero errors, and a colleague says "so we conform to WCAG". In three or four sentences, explain what the result shows, what it cannot show, and one thing you would still check by hand.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">4. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>5. Mnemonics (ours)</h2>
+<ul>
+<li><b>ACT Rules, W-F-N:</b> Weak proof (a pass only means that rule's error was not found), Failures are what they check, Non-normative.</li>
+<li><b>Tool limits, F-O-C-D:</b> False positives, Omissions, Context ignored, Dynamic changes.</li>
+<li><b>Alt text:</b> the tool counts, the human judges. "Present" is not "good".</li>
+<li><b>Axe and Tenon APIs:</b> they go to school twice, unit tests while building, integration tests before shipping.</li>
+<li><b>Government monitors, P-B-S:</b> Portugal Access Monitor, Belgium BOSA, Spain Observatorio.</li>
+</ul>
+
+<h2>6. Explain it simply (Feynman technique)</h2>
+<p>An automatic accessibility checker is like a spell checker. It is quick, you can run it again and again, and it catches many slips. But a spell checker does not know whether your story makes sense. It might also underline a name that is spelled right, and it can miss a real word that is the wrong word.</p>
+<p>ACT Rules are very exact little recipes for checking one small thing. If a page passes one recipe, you only know that one thing looked fine. The full rulebook (WCAG) asks many more things, so a person still has to check the rest, like whether a picture's description actually describes the picture.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge v2.3, Domain Two D, pp. 57–61</a>, with <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/">ACT Rules (W3C WAI)</a>, which the BoK lists as a resource. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0008-testing-with-assistive-technologies.html"><small>Previous</small><span>What to look for when testing with AT</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Who are ACT Rules primarily intended for?",
+  "options": [
+   "Content creators who write pages",
+   "Everyday users of scanning tools",
+   "Developers who repair reported defects",
+   "Designers of tests and methodologies"
+  ],
+  "answer": 3,
+  "why": "ACT Rules are primarily intended for people who design tests and methodologies, not for content creators, developers or people using testing tools."
+ },
+ {
+  "q": "Are ACT Rules required to determine WCAG conformance?",
+  "options": [
+   "Yes, for Level AAA only",
+   "Yes, they replace the criteria",
+   "No, they are non-normative resources",
+   "Only inside automated scanning tools"
+  ],
+  "answer": 2,
+  "why": "ACT Rules are not required. They are non-normative W3C resources, and conformance must be determined from the normative text of the Success Criteria."
+ },
+ {
+  "q": "A page passes the ACT Rule that was run on it. What does that show?",
+  "options": [
+   "The criterion is fully satisfied now",
+   "Only that no error was identified",
+   "The whole page conforms to WCAG",
+   "Manual testing is no longer needed"
+  ],
+  "answer": 1,
+  "why": "Passing an ACT Rule does not necessarily mean all aspects of the requirement are met. It only means no error addressed by that particular rule has been identified."
+ },
+ {
+  "q": "What do ACT Rules check for?",
+  "options": [
+   "Best practices beyond WCAG criteria",
+   "Quality of the whole experience",
+   "Support in every screen reader",
+   "Failures of the matching requirement"
+  ],
+  "answer": 3,
+  "why": "ACT Rules check for failures. Content that contains failures does not meet the corresponding requirement."
+ },
+ {
+  "q": "\"Form field has non-empty accessible name\" is an atomic rule for which Success Criterion?",
+  "options": [
+   "4.1.2 Name, Role, Value",
+   "1.3.1 Info and Relationships",
+   "2.4.6 Headings and Labels",
+   "3.3.2 Labels or Instructions"
+  ],
+  "answer": 0,
+  "why": "The BoK gives this rule as its example of an atomic rule to test 4.1.2 Name, Role, Value."
+ },
+ {
+  "q": "Who is in the ACT Rules Community Group?",
+  "options": [
+   "Only browser vendors and standards editors",
+   "Tool vendors, test authors and experts",
+   "Only legal advisers and policy makers",
+   "Only screen reader users and testers"
+  ],
+  "answer": 1,
+  "why": "The ACT Rules Community Group is a group of accessibility tool vendors, test procedure authors and accessibility test experts."
+ },
+ {
+  "q": "Which group authors ACT Rules for publication?",
+  "options": [
+   "The IAAP exam writing board",
+   "The WCAG-EM editorial review panel",
+   "The ACT Task Force (AGWG)",
+   "The browser vendors' working forum"
+  ],
+  "answer": 2,
+  "why": "The ACT Task Force is a subset of Accessibility Guidelines Working Group (AGWG) participants and authors ACT Rules for publication."
+ },
+ {
+  "q": "Can automated testing tools alone determine WCAG conformance?",
+  "options": [
+   "No, manual evaluation is also needed",
+   "Yes, for every Level A criterion",
+   "Yes, if run at several stages",
+   "Yes, when the tool is commercial"
+  ],
+  "answer": 0,
+  "why": "You cannot do conformance testing with automated tools only. It takes a combination of automated and manual testing."
+ },
+ {
+  "q": "A tool confirms every image has alt text. What is left for a human?",
+  "options": [
+   "Checking that each image has alt",
+   "Counting how many images are present",
+   "Measuring alt text length in characters",
+   "Deciding if alt text is adequate"
+  ],
+  "answer": 3,
+  "why": "An automatic tool can verify that alternative texts exist, but only a human can determine if they are adequate for the images."
+ },
+ {
+  "q": "What is a false positive in automated testing?",
+  "options": [
+   "A reported issue that is no violation",
+   "A real violation the tool never reported",
+   "A violation fixed since the last scan",
+   "A pass that needs a second tester"
+  ],
+  "answer": 0,
+  "why": "A false positive is an issue reported that, on closer inspection, is not a WCAG violation."
+ },
+ {
+  "q": "Which is a strength of automated testing tools?",
+  "options": [
+   "They judge every page context",
+   "They follow every dynamic interaction",
+   "They run repeatedly over time",
+   "They replace skilled manual evaluators"
+  ],
+  "answer": 2,
+  "why": "Automatic tools support running tests repeatedly within the product lifecycle, give quick results, and can measure improvement over time."
+ },
+ {
+  "q": "Which is a limit of automated testing tools?",
+  "options": [
+   "They cannot analyze any source code",
+   "They may ignore the page context",
+   "They never run more than once",
+   "They need a screen reader installed"
+  ],
+  "answer": 1,
+  "why": "Automatic tools analyze code but may not take the context of the page into account, and have limits when the page changes dynamically through user interaction."
+ },
+ {
+  "q": "Which is on the BoK's list for choosing an automated tool?",
+  "options": [
+   "The country where the vendor sits",
+   "The release year of the tool",
+   "The colour theme of the interface",
+   "The expertise level of the auditor"
+  ],
+  "answer": 3,
+  "why": "The BoK's considerations are: phase of the development life cycle, repeated testing, who is testing, and the auditor's level of expertise."
+ },
+ {
+  "q": "The axe API with Selenium is listed for unit testing and for what else?",
+  "options": [
+   "Integration testing prior to deployment",
+   "Server-based page analysis and reporting",
+   "Site-wide scanning and reporting tools",
+   "Browser add-on checks, single pages"
+  ],
+  "answer": 0,
+  "why": "The BoK lists the axe API (and Tenon API) under both unit testing during development and integration testing prior to deployment."
+ },
+ {
+  "q": "Which tool is listed as a browser-based tool for one page at a time?",
+  "options": [
+   "AMP (Level Access)",
+   "Google Chrome Lighthouse",
+   "BOSA Accessibility Checker",
+   "Accessibility IMpact Report"
+  ],
+  "answer": 1,
+  "why": "Google Chrome Lighthouse is under browser-based developer/QA tools (one page at a time). AMP is site-wide scanning, BOSA is an EU monitoring tool, and AIM Report is server-based page analysis."
+ },
+ {
+  "q": "The BOSA Accessibility Checker is an open source monitoring tool used by which government?",
+  "options": [
+   "The Spanish government",
+   "The Belgian government",
+   "The Portuguese government",
+   "The Dutch government"
+  ],
+  "answer": 1,
+  "why": "BOSA is used by the Belgian government. Access Monitor is Portuguese, and Observatorio de Accesibilidad Web is Spanish."
+ },
+ {
+  "q": "Colour Oracle belongs to the simulators group. What does it simulate?",
+  "options": [
+   "Photosensitivity",
+   "Dyslexia",
+   "Colourblindness",
+   "Tremors"
+  ],
+  "answer": 2,
+  "why": "Color Oracle simulates colourblindness. PEAT is a single-purpose tool for photosensitive epilepsy analysis."
+ },
+ {
+  "q": "Which tool is listed as an accessibility API viewer on macOS?",
+  "options": [
+   "Web Developer Toolbar",
+   "Colour Contrast Analyser",
+   "No Coffee simulator",
+   "Xcode Accessibility Inspector"
+  ],
+  "answer": 3,
+  "why": "The BoK lists Accessibility Viewer (Windows) and Xcode Accessibility Inspector (macOS) as accessibility API viewers."
+ },
+ {
+  "q": "Which tool is listed only under guided manual testing based on heuristics?",
+  "options": [
+   "Colour Oracle",
+   "Headings Map",
+   "JAWS Inspect",
+   "Contrast Checker"
+  ],
+  "answer": 2,
+  "why": "JAWS Inspect (Freedom Scientific) is listed under guided manual testing, with Accessibility Insights for Web, ARC Platform and Axe Auditor."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
