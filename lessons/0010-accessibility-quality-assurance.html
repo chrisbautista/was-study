@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 10: Accessibility quality assurance</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/accessibility-quality-assurance.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain Two E · about 20 minutes</p>
+<h1>Accessibility quality assurance</h1>
+<p class="why"><b>Why it matters:</b> Domain Two is 40% of the exam. This section asks how accessibility is planned, built and tested across the whole life cycle, and why agile and waterfall treat testing so differently. It also repeats the one tool-to-country mapping you missed in lesson 9.</p>
+<p class="win"><b>Today's win:</b> name the three P.C.T. tasks, say what belongs in each, and explain why finding problems late costs more.</p>
+
+<div data-listen>
+<h2>How to read this</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 61–64</a> (Domain Two E). The BoK lists UX versus accessibility, and the benefits of designing in accessibility instead of remediating, as study tasks. It gives no separate body text for them in section E. The closest BoK text on usability and user experience is in Domain Two G (pp. 70–71), so we do not quiz UX versus accessibility here.</p>
+
+<h2>1. Plan, Create, Test (P.C.T.)</h2>
+<p>Three tasks to cycle through when developing a new site or design, a new feature, or when remediating a site. The cycle repeats until the task is considered complete. Care is still needed after a project is complete so accessibility is maintained. Accessibility experts and people with disabilities should be part of all three stages.</p>
+<table>
+<thead><tr><th>Task</th><th>What the BoK says to do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plan</th><td><ul>
+<li>Consider accessibility from the beginning.</li>
+<li>Include people with disabilities in research.</li>
+<li>Document your goals. Define conformance to accessibility standards in the &ldquo;Definition of done&rdquo;.</li>
+<li>Assign responsibilities and incorporate them into job descriptions.</li>
+<li>Determine budget and resources.</li>
+<li>Give team members and content creators access to expertise and training.</li>
+<li>Review the environment: existing guidelines, coding libraries, accessibility checks in quality assurance (QA).</li></ul></td></tr>
+<tr><th scope="row">Create</th><td><ul>
+<li>Implement accessibility in the information architecture (IA) and user experience (UX).</li>
+<li>Address all user needs in design decisions, including people with disabilities.</li>
+<li>Developers ensure the code meets accessibility requirements.</li>
+<li>Content creators produce accessible content: structured content, alternatives for images and multimedia, descriptive headings, links and labels.</li></ul></td></tr>
+<tr><th scope="row">Test</th><td><ul>
+<li>QA and accessibility auditors test markup and content.</li>
+<li>Use automated and manual testing, and know the limits of automation.</li>
+<li>Follow the intended standard throughout iterative development.</li>
+<li>Use a standard report structure for findings.</li>
+<li>Make sure accessibility bugs are fixed and reviewed again.</li>
+<li>Track and communicate progress.</li></ul></td></tr>
+</tbody></table>
+
+<h2>2. Responsibilities</h2>
+<ul>
+<li>Everyone involved, from top management to project managers, designers, UX specialists, developers and QA, has some role in delivering an accessible product.</li>
+<li>Management sets the conditions for sustainable accessibility:
+<ul>
+<li>Provide resources and budgets.</li>
+<li>Possibly organise awareness events.</li>
+<li>Ensure know-how through training.</li>
+<li>Include accessibility in job descriptions.</li>
+<li>Define goals and policies.</li>
+</ul></li>
+<li>An accessibility expert or external consultant on the team can help, but the requirements need to be shared across the team.</li>
+</ul>
+
+<h2>3. Agile and waterfall</h2>
+<table>
+<thead><tr><th></th><th>Agile</th><th>Waterfall</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shape</th><td><ul><li>Accessibility is part of every step of the life cycle</li></ul></td><td><ul><li>Linear process in sequential phases</li><li>Each phase depends on the deliverables of the previous one</li></ul></td></tr>
+<tr><th scope="row">Testing</th><td><ul><li>Early and often</li></ul></td><td><ul><li>At the end of development</li></ul></td></tr>
+<tr><th scope="row">Risk</th><td><ul><li>All team members must understand what accessibility is, who benefits, why it matters and how to do it</li><li>Accessibility accepted as an integral part of the workflow</li></ul></td><td><ul><li>Late tests may be not thorough, omitted or ignored</li><li>Problems found late cost more work and money to fix than doing it right from the start</li></ul></td></tr>
+</tbody></table>
+
+<h2>4. The product life cycle</h2>
+<p>Details vary by team. The BoK says it can include these stages, and each person's role should include some aspect of accessibility:</p>
+<ul>
+<li>Concept</li><li>Requirements</li><li>Design</li><li>Prototyping</li><li>Development</li><li>Quality assurance</li><li>User testing</li><li>Support</li><li>Regression testing</li>
+</ul>
+
+<h2>5. Repeat from lesson 9: EU monitoring tools</h2>
+<p>The quiz repeats the item you missed. Each is an open source monitoring tool used by one government (BoK p. 60):</p>
+<ul>
+<li>Access Monitor: <b>Portuguese</b> government</li>
+<li>BOSA Accessibility Checker: <b>Belgian</b> government</li>
+<li>Observatorio de Accesibilidad Web: <b>Spanish</b> government</li>
+</ul>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three tasks to cycle through</th><td><b>Plan, Create, Test (P.C.T.)</b></td></tr>
+<tr><th scope="row">&ldquo;Definition of done&rdquo; includes conformance</th><td><b>Plan</b></td></tr>
+<tr><th scope="row">Developers meet requirements in code; authors make accessible content</th><td><b>Create</b></td></tr>
+<tr><th scope="row">Standard report structure, bugs fixed and reviewed again</th><td><b>Test</b></td></tr>
+<tr><th scope="row">Linear sequential phases, testing at the end</th><td><b>Waterfall</b></td></tr>
+<tr><th scope="row">Accessibility accepted as part of the workflow</th><td><b>Agile</b></td></tr>
+<tr><th scope="row">Problems found late</th><td><b>More work and more expense to fix</b></td></tr>
+<tr><th scope="row">Access Monitor, BOSA, Observatorio</th><td><b>Portugal, Belgium, Spain</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0010">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">Your team follows waterfall and plans to test accessibility just before release. In three or four sentences, explain the risk, and name one thing you would move into Plan and one into Test.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">6. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>7. Mnemonics (ours)</h2>
+<ul>
+<li><b>P.C.T.:</b> &ldquo;Plan it, Create it, Test it, then go round again.&rdquo;</li>
+<li><b>Plan = paperwork and people:</b> goals, Definition of done, budget, training, job descriptions, people with disabilities in research.</li>
+<li><b>Create = code and content:</b> developers fix the code, authors fix the content.</li>
+<li><b>Test = report and retest:</b> a standard report, then fix and review again.</li>
+<li><b>Waterfall:</b> water runs one way and tests come last, so a leak found at the bottom costs a lot to fix.</li>
+<li><b>Government monitors, P-B-S:</b> Portugal Access Monitor, Belgium BOSA, Spain Observatorio.</li>
+</ul>
+
+<h2>8. Explain it simply (Feynman technique)</h2>
+<p>Building an accessible website is like building a house. If the architect and builders think about stairs, doors and ramps from the first drawing, everyone can get in. If you only check at the very end and find the doors are too narrow, you have to knock down walls. That costs a lot, so people sometimes skip it.</p>
+<p>Plan, Create, Test is a loop: decide what you want, build it, check it, then go round again. Everybody on the team has a part: the boss gives time and money, builders make the code work, writers make the words clear, and testers check and report. Testing early and often (agile) beats testing once at the end (waterfall).</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge, Domain Two E, pp. 61–64</a>, with <a href="https://www.w3.org/WAI/planning-and-managing/">Planning and Managing Web Accessibility (W3C WAI)</a>, which the BoK lists as a resource. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0009-testing-tools-for-the-web.html"><small>Previous</small><span>Testing tools for the web</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "What do the letters in P.C.T. stand for in the BoK's accessibility cycle?",
+  "options": [
+   "Plan, Create, Test",
+   "Prepare, Check, Train",
+   "Plan, Code, Ship",
+   "Prioritise, Create, Track"
+  ],
+  "answer": 0,
+  "why": "The BoK names the three tasks to cycle through as Plan, Create, Test (P.C.T.)."
+ },
+ {
+  "q": "Who should be part of all the Plan, Create and Test stages?",
+  "options": [
+   "Only developers and quality testers",
+   "Experts and people with disabilities",
+   "Only managers and visual designers",
+   "Only authors and content reviewers"
+  ],
+  "answer": 1,
+  "why": "Accessibility experts and people with disabilities should be part of all these stages to ensure the quality and usability of the product."
+ },
+ {
+  "q": "Who in a project has some role in delivering an accessible product?",
+  "options": [
+   "Only one dedicated accessibility specialist",
+   "Everyone involved in the project",
+   "Only the quality assurance team",
+   "Only the developers and designers"
+  ],
+  "answer": 1,
+  "why": "Everyone involved in a project, from top management to quality assurance, has some role in delivering an accessible product."
+ },
+ {
+  "q": "Which is a way management sets conditions for sustainable accessibility?",
+  "options": [
+   "Fixing every defect personally",
+   "Writing all the code",
+   "Testing each page manually",
+   "Providing resources and budgets"
+  ],
+  "answer": 3,
+  "why": "Management has to provide the necessary resources and budgets, ensure know-how through training, include accessibility in job descriptions, and define goals and policies."
+ },
+ {
+  "q": "The BoK says an accessibility expert on the team is helpful, but what must still happen?",
+  "options": [
+   "Developers can stop checking their code",
+   "Testing moves to the project end",
+   "Requirements are shared across the team",
+   "Training is left to external staff"
+  ],
+  "answer": 2,
+  "why": "Having an expert (or external consultant) can be helpful, but the requirements need to be shared across the team. Every member has a role to play."
+ },
+ {
+  "q": "What does an agile approach to accessibility require from all team members?",
+  "options": [
+   "Handing accessibility over to one expert",
+   "Postponing every check until release day",
+   "Leaving accessibility to the external auditors",
+   "Treating it as integral to workflow"
+  ],
+  "answer": 3,
+  "why": "An agile approach requires a fundamental understanding of all team members and the acceptance of accessibility as an integral part of the workflow."
+ },
+ {
+  "q": "In the waterfall approach, when is testing performed?",
+  "options": [
+   "Before any requirements are written",
+   "At the end of development",
+   "During every short sprint cycle",
+   "Only after each release ships"
+  ],
+  "answer": 1,
+  "why": "In the waterfall approach, instead of testing early and often, testing is performed at the end of the development process."
+ },
+ {
+  "q": "How does the BoK describe the waterfall approach?",
+  "options": [
+   "A repeated cycle of sprints",
+   "A set of parallel teams",
+   "A linear sequence of phases",
+   "A single phase, no deliverables"
+  ],
+  "answer": 2,
+  "why": "The waterfall approach is a linear process breaking down activities into sequential phases. Each phase depends on the deliverables of the previous phase."
+ },
+ {
+  "q": "Why is waterfall risky for accessibility when problems are found late?",
+  "options": [
+   "Automated tools stop working on late code",
+   "Users no longer report any new issues",
+   "Fixing costs more and takes more work",
+   "Standards often change before the project ends"
+  ],
+  "answer": 2,
+  "why": "If problems are discovered late in a process, it involves more work and is more expensive to fix problems than doing things right from the start."
+ },
+ {
+  "q": "Late tests in waterfall projects are often what, according to the BoK?",
+  "options": [
+   "Skipped in favour of surveys",
+   "Repeated until all issues close",
+   "Not thorough, omitted, or ignored",
+   "Delegated to one accessibility expert"
+  ],
+  "answer": 2,
+  "why": "Since projects tend to be time-pressured and over budget, at the end, tests might then be not thorough, omitted, or ignored."
+ },
+ {
+  "q": "Which stage is listed in the BoK's product life cycle?",
+  "options": [
+   "Procurement approval",
+   "Brand launch",
+   "Retirement planning",
+   "Regression testing"
+  ],
+  "answer": 3,
+  "why": "The BoK life cycle can include concept, requirements, design, prototyping, development, quality assurance, user testing, support, and regression testing."
+ },
+ {
+  "q": "Which task includes defining conformance in the \"Definition of done\"?",
+  "options": [
+   "Plan",
+   "Create",
+   "Test",
+   "Release"
+  ],
+  "answer": 0,
+  "why": "Under Plan, the BoK says to document your goals and define conformance to accessibility standards in the Definition of done."
+ },
+ {
+  "q": "Under Plan, what should be done about the environment?",
+  "options": [
+   "Replace all of the existing libraries",
+   "Review guidelines, libraries and QA checks",
+   "Remove accessibility from every job description",
+   "Skip research that involves end users"
+  ],
+  "answer": 1,
+  "why": "Under Plan: review the environment, for example existing guidelines, coding libraries, and accessibility checks being included in quality assurance."
+ },
+ {
+  "q": "Under Create, who must ensure that the code meets accessibility requirements?",
+  "options": [
+   "The content creators",
+   "Quality assurance staff",
+   "The project managers",
+   "Web page developers"
+  ],
+  "answer": 3,
+  "why": "Under Create: developers must ensure that the code meets accessibility requirements."
+ },
+ {
+  "q": "Under Create, who produces structured content and alternatives for images?",
+  "options": [
+   "Content creators",
+   "Web developers",
+   "Accessibility auditors",
+   "Senior management"
+  ],
+  "answer": 0,
+  "why": "Content creators are responsible for producing accessible content, such as structured content, alternatives for images and multimedia, and descriptive headings, links, and labels."
+ },
+ {
+  "q": "Under Test, what does the BoK say about the testing method?",
+  "options": [
+   "Rely on automated tools alone",
+   "Rely on manual testing alone",
+   "Skip testing until users complain",
+   "Use automated and manual testing"
+  ],
+  "answer": 3,
+  "why": "Under Test: use automated and manual testing, and be aware of the limitations of automated testing."
+ },
+ {
+  "q": "Under Test, what should happen once an accessibility bug is found?",
+  "options": [
+   "It is fixed and reviewed again",
+   "It is logged and then ignored",
+   "It waits for the next release",
+   "It is reported only to users"
+  ],
+  "answer": 0,
+  "why": "Under Test: ensure that accessibility bugs are fixed and reviewed again."
+ },
+ {
+  "q": "The BOSA Accessibility Checker is an open source monitoring tool used by which government?",
+  "options": [
+   "The Spanish government",
+   "The Belgian government",
+   "The Portuguese government",
+   "The Dutch government"
+  ],
+  "answer": 1,
+  "why": "BOSA Accessibility Checker is the Belgian government's tool. Access Monitor is Portuguese, and Observatorio de Accesibilidad Web is Spanish. (Repeat from lesson 9.)"
+ },
+ {
+  "q": "Access Monitor is an open source monitoring tool used by which government?",
+  "options": [
+   "The Belgian government",
+   "The Spanish government",
+   "The Portuguese government",
+   "The French government"
+  ],
+  "answer": 2,
+  "why": "Access Monitor is used by the Portuguese government. BOSA is Belgian, and Observatorio de Accesibilidad Web is Spanish. (Repeat from lesson 9.)"
+ },
+ {
+  "q": "Observatorio de Accesibilidad Web is an open source monitoring tool used by which government?",
+  "options": [
+   "The Spanish government",
+   "The Belgian government",
+   "The Portuguese government",
+   "The Italian government"
+  ],
+  "answer": 0,
+  "why": "Observatorio de Accesibilidad Web is used by the Spanish government. Access Monitor is Portuguese, and BOSA is Belgian. (Repeat from lesson 9.)"
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
