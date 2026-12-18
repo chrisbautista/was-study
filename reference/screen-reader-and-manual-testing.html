@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Screen reader and manual testing cheat sheet</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main>
+<nav class="nav" aria-label="Reference navigation"><a href="../index.html">Index</a><a href="acronyms.html">Acronyms</a></nav>
+<p class="kicker">Reference · WAS Domain Two F</p>
+<h1>Screen reader and manual testing</h1>
+<p class="lede">Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 64–69</a>. From <a href="../lessons/0011-testing-with-assistive-technologies-hands-on.html">lesson 11</a>.</p>
+<h2>Recommended pairings</h2>
+<table>
+<thead><tr><th>Screen reader</th><th>Browser</th></tr></thead>
+<tbody>
+<tr><th scope="row">JAWS</th><td>Chrome</td></tr>
+<tr><th scope="row">NVDA</th><td>Firefox or Chrome</td></tr>
+<tr><th scope="row">VoiceOver</th><td>Safari</td></tr>
+</tbody></table>
+<h2>Screen reader test goals</h2>
+<ul><li>Find issues missed by automatic checks or code inspection</li><li>Analyze ARIA constructs and components</li><li>Verify code analysis findings</li><li>Assess support across browser and screen reader combinations</li></ul>
+<h2>Key points</h2>
+<ul>
+<li>Screen reader leads: verifies name, role, state programmatically</li>
+<li>Other AT can mask issues (magnifier hides weak focus or contrast)</li>
+<li>Conformance test is not a user test; task-based tests with native users show the real experience</li>
+<li>State changes out of focus: 4.1.3, 4.1.2, 3.2.2</li>
+<li>display:none and visibility:hidden also hide from screen readers</li>
+<li>Do not assume an error if you are not experienced with the AT</li>
+<li>Automation checks form; humans judge meaning (alt text, labels)</li>
+</ul>
+<h2>Manual checks</h2>
+<ul><li>Keyboard: operable, no trap, bypass, focus order, widget focus, visible indicator, label matches name</li><li>Text: structure, descriptive titles, language of parts, zoom and resize to 200%, text spacing</li><li>Media: accurate alternatives, animation stops after 5 seconds, no flashes</li><li>Colour: contrast (gradients and images by hand), not colour alone</li><li>Consistency: navigation order, identification</li></ul>
+<h2>Repeat: EU monitoring tools</h2>
+<ul><li>Access Monitor: Portugal</li><li>BOSA Accessibility Checker: Belgium</li><li>Observatorio de Accesibilidad Web: Spain</li></ul>
+<p><a href="acronyms.html">Acronyms</a></p>
+</main><script src="../assets/prefs.js"></script></body></html>

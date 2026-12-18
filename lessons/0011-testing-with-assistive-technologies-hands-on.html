@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lesson 11: Testing with assistive technologies, hands-on</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Lesson navigation"><a href="../index.html">Index</a><a href="../reference/screen-reader-and-manual-testing.html">Reference sheet</a><a href="../reference/acronyms.html">Acronyms</a></nav>
+<p class="kicker">WAS · Domain Two F · about 20 minutes</p>
+<h1>Testing with assistive technologies, hands-on</h1>
+<p class="why"><b>Why it matters:</b> Domain Two is 40% of the exam, and you said hands-on AT testing is your weaker side. This section says what a screen reader test is for, which browser pairings to use, and which checks still need a human.</p>
+<p class="win"><b>Today's win:</b> say what a screen reader conformance test checks, name the recommended pairings, and sort checks into automatic and manual.</p>
+
+<div data-listen>
+<h2>How to read this</h2>
+<p>Source: <a href="../references/WASBoK_PDF.pdf">WAS BoK pp. 64–69</a> (Domain Two F). It overlaps <a href="0008-testing-with-assistive-technologies.html">lesson 8</a> (what to look for, by user group) and <a href="0007-compatibility-conformance-wcag-em.html">lesson 7</a> (compatibility). This lesson is about how to run the tests. Section 4 of the BoK, usability testing, gives study tasks and a short overview. We use only its overview here, and the end-user impact text (Domain Two G, pp. 70–71) comes in the next lesson.</p>
+
+<h2>1. Why the screen reader leads</h2>
+<ul>
+<li>Types of AT include screen readers, screen magnifiers, and speech recognition or voice control.</li>
+<li>The screen reader has a dominant position in testing because it can verify that content generates appropriate programmatic output: an accessible name, the correct role, and state changes reflected programmatically.</li>
+<li>Other AT is less well placed because it often compensates for deficiencies and so masks issues. Example: magnification settings can improve focus visibility or text contrast, which makes a lack of either harder to spot.</li>
+<li>A tester who simulates AT or uses it rarely gets very different results from someone who uses it all the time. Expert compliance testing is not the same as user testing.</li>
+</ul>
+
+<h2>2. What a screen reader test is for</h2>
+<ul>
+<li>Run in parallel with or after WCAG conformance tests, to verify issues.</li>
+<li>It does not try to emulate the typical user experience. That is the aim of task-based usability tests with native screen reader users.</li>
+<li>It checks particular content: does it reveal name, role and value when focused, and allow interaction equivalent to use without a screen reader?</li>
+<li>It shows whether the page is navigable by headings, lists or landmarks, whether table header cells are spoken, and whether controls can be reached and activated.</li>
+</ul>
+<h3>Goals (BoK list)</h3>
+<ul>
+<li>Identify issues not readily apparent in automatic checks or code inspection.</li>
+<li>Analyze ARIA constructs and components.</li>
+<li>Verify findings of code analyses.</li>
+<li>Assess the level of accessibility support across browser and screen reader combinations.</li>
+</ul>
+<p>Native content is well supported. Advanced components built with ARIA and JavaScript often run into challenges, because they are frequently built incorrectly or not in line with recommended patterns.</p>
+
+<h2>3. State changes and CSS</h2>
+<ul>
+<li><b>State changes</b> happen in areas that do not currently have focus: a toast message, a cart subtotal updating, a delivery fee changing after an address is entered. They are not always obvious to non-native screen reader users.</li>
+<li>Most relevant criteria: 4.1.3 Status Messages, 4.1.2 Name, Role, Value, and 3.2.2 On Input.</li>
+<li><b>CSS</b> can hide a dropdown visually while the screen reader still renders it, which is confusing.</li>
+<li>To hide content only visually, <code>display:none</code> or <code>visibility:hidden</code> would hide it from screen reader users too, so it fails that intent.</li>
+</ul>
+
+<h2>4. Pairings and modes</h2>
+<table>
+<thead><tr><th>Screen reader</th><th>Recommended browser</th></tr></thead>
+<tbody>
+<tr><th scope="row">JAWS</th><td><ul><li>Chrome</li></ul></td></tr>
+<tr><th scope="row">NVDA</th><td><ul><li>Firefox</li><li>Chrome</li></ul></td></tr>
+<tr><th scope="row">VoiceOver</th><td><ul><li>Safari</li></ul></td></tr>
+</tbody></table>
+<ul>
+<li>Do not test on combinations that are not recommended or do not fully support accessibility.</li>
+<li>Use only accessibility-supported techniques that work across commonly used screen readers and browsers. Using several browsers (Edge, Chrome, Firefox, Safari) is recommended, because some issues appear in one browser only.</li>
+<li>Modes named in the BoK study tasks: read/browse mode, forms mode, application mode (Windows screen readers), the VoiceOver rotor, and the TalkBack menu.</li>
+<li>Desktop mechanisms are mostly keyboard-based (tab and arrow keys). Mobile is often gesture-based.</li>
+<li>Many real users do not know or use the expert navigation modes.</li>
+<li>Know the limits of your AT knowledge. If you are not experienced, do not assume something is an error. Anomalies or gaps may mean partial lack of screen reader support or bugs.</li>
+</ul>
+
+<h2>5. What automation cannot judge</h2>
+<ul>
+<li>Automated tools analyze code but may not consider context, and they struggle when the page changes dynamically. They cannot determine conformance alone.</li>
+<li>They can assess formal properties of buttons, text fields, links and page titles: is the element named, are ARIA attributes valid, are allowed values used, are elements nested correctly?</li>
+<li>They cannot tell whether text content is meaningful or attribute values are set correctly. Example: an alt attribute is present, but a human must judge whether it makes sense (describes the link target, or an information graphic).</li>
+</ul>
+
+<h2>6. Manual checks (BoK lists)</h2>
+<table>
+<thead><tr><th>Area</th><th>Checks</th></tr></thead>
+<tbody>
+<tr><th scope="row">Keyboard</th><td><ul>
+<li>All functionality operable via keyboard</li>
+<li>No keyboard trap</li>
+<li>A way to bypass repeated content</li>
+<li>Focus order logical, intuitive, predictable</li>
+<li>Focus movement within widgets as expected</li>
+<li>Focus indicator visible</li>
+<li>Visual label matches the programmatic label (or is fully included in it)</li></ul></td></tr>
+<tr><th scope="row">Text</th><td><ul>
+<li>Headings, lists and other structure marked up correctly</li>
+<li>Titles, headings, form labels and links descriptive</li>
+<li>Language of parts marked up</li>
+<li>No loss of functionality zooming up to 200%</li>
+<li>Text resizes to 200%</li>
+<li>No loss when text spacing changes</li></ul></td></tr>
+<tr><th scope="row">Images, animation, multimedia</th><td><ul>
+<li>Text alternatives accurate and meaningful</li>
+<li>Captions, audio description and transcripts provided and accurate</li>
+<li>Animation can be stopped, or stops after 5 seconds</li>
+<li>No content flashes</li></ul></td></tr>
+<tr><th scope="row">Colour</th><td><ul>
+<li>Sufficient contrast (text on a gradient or image cannot be checked automatically)</li>
+<li>Colour not the sole means of conveying information</li></ul></td></tr>
+<tr><th scope="row">Consistency</th><td><ul>
+<li>Navigation in the same order across a set of pages</li>
+<li>Same-function components identified consistently</li></ul></td></tr>
+</tbody></table>
+
+<h2>7. Usability testing, in one paragraph</h2>
+<p>Some designs may be complex or unintuitive for people with disabilities even if they technically pass the guidelines. Accessibility requirements are the beginning, minimum requirements to which further objectives should be added.</p>
+
+<h2>8. Repeat from lesson 9: BOSA</h2>
+<p>The BOSA Accessibility Checker is an open source monitoring tool used by the <b>Belgian</b> government (BoK p. 60). It does not belong to this topic, so it appears once as a spaced-repetition check. Access Monitor is Portugal and Observatorio de Accesibilidad Web is Spain.</p>
+
+<div class="note tellbox"><h3>Exam tells: clue and answer</h3>
+<table class="tells">
+<thead><tr><th>If you see…</th><th>Think…</th></tr></thead>
+<tbody>
+<tr><th scope="row">Verifies name, role, state programmatically</th><td><b>Screen reader</b></td></tr>
+<tr><th scope="row">Compensates for deficiencies, masks issues</th><td><b>Magnifier and other AT</b></td></tr>
+<tr><th scope="row">Typical user experience, native screen reader users</th><td><b>Task-based usability test</b></td></tr>
+<tr><th scope="row">Changes in areas without focus</th><td><b>State changes: 4.1.3, 4.1.2, 3.2.2</b></td></tr>
+<tr><th scope="row">Hidden visually but spoken to users</th><td><b>Not display:none or visibility:hidden</b></td></tr>
+<tr><th scope="row">JAWS, NVDA, VoiceOver</th><td><b>Chrome; Firefox or Chrome; Safari</b></td></tr>
+<tr><th scope="row">Alt text is present</th><td><b>Human judges whether it makes sense</b></td></tr>
+<tr><th scope="row">Text over gradient or image</th><td><b>Manual contrast check</b></td></tr>
+<tr><th scope="row">BOSA Accessibility Checker</th><td><b>Belgium</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="own" data-key="lesson-0011">
+<label for="own">Say it in your own words</label>
+<p class="ownq" id="ownq">A scan reports no alt text problems and you have a screen reader open on a new site. In three or four sentences, say what the scan cannot tell you, which pairing you would use, and what you would check with the screen reader.</p>
+<textarea id="own" aria-describedby="ownq ownq-s"></textarea>
+<small id="ownq-s">Stays on this device.</small>
+</div>
+
+<h2 class="quiz-head">9. Check yourself</h2>
+<div id="quiz"></div>
+
+<h2>10. Mnemonics (ours)</h2>
+<ul>
+<li><b>Pairings, J-N-V:</b> JAWS with Chrome, NVDA with Firefox or Chrome, VoiceOver with Safari.</li>
+<li><b>Screen reader = the lie detector:</b> it shows the programmatic truth. A magnifier is a helpful friend who hides the problem.</li>
+<li><b>Conformance test versus usability test:</b> conformance asks &ldquo;is it exposed?&rdquo;, usability asks &ldquo;can a real user finish the task?&rdquo;</li>
+<li><b>Machine versus human:</b> a machine checks that the alt text exists, a human checks that it makes sense.</li>
+<li><b>Hidden for whom?</b> display:none hides from everyone, screen readers included.</li>
+<li><b>Government monitors, P-B-S:</b> Portugal Access Monitor, Belgium BOSA, Spain Observatorio.</li>
+</ul>
+
+<h2>11. Explain it simply (Feynman technique)</h2>
+<p>Imagine checking a shop for wheelchair access. A machine can measure the door width, but only a person can tell whether the ramp is too steep to use. A screen reader works like a person who cannot see: it tells you what the page says about each button, so you can find buttons that say nothing.</p>
+<p>Some helpers, like magnifiers, quietly fix problems for the user, so a tester using them can miss the problem. So you test with the right pairs of reader and browser, and you do not call something broken until you know how the tool should work.</p>
+<p>Now explain it back to your teacher in your own words, so any gaps show up.</p>
+
+<p class="why">Primary source: <a href="../references/WASBoK_PDF.pdf">WAS Body of Knowledge, Domain Two F, pp. 64–69</a>, with <a href="https://www.w3.org/WAI/test-evaluate/involving-users/">Involving Users in Evaluating Web Accessibility (W3C WAI)</a>, which the BoK lists as a resource. Stuck? Ask your teacher in the terminal.</p>
+
+<nav class="pn" aria-label="Previous and next lesson">
+<a href="0010-accessibility-quality-assurance.html"><small>Previous</small><span>Accessibility quality assurance</span></a>
+</nav>
+<footer>Stuck, or something unclear? Ask your teacher (Claude) in the terminal.</footer>
+</main>
+<script type="application/json" id="quiz-data">
+[
+ {
+  "q": "Which screen reader and browser pairing does the BoK recommend for testing?",
+  "options": [
+   "VoiceOver with Safari",
+   "JAWS with Safari",
+   "NVDA with Safari",
+   "VoiceOver with Firefox"
+  ],
+  "answer": 0,
+  "why": "The recommended combinations are JAWS with Chrome, NVDA with Firefox or Chrome, and VoiceOver with Safari."
+ },
+ {
+  "q": "Why does the screen reader hold a dominant position in assistive technology testing?",
+  "options": [
+   "It simulates all disabilities",
+   "It checks programmatic output",
+   "It replaces manual auditing",
+   "It repairs missing names"
+  ],
+  "answer": 1,
+  "why": "It can verify that content generates appropriate programmatic output, for example an accessible name, the correct role, and state changes."
+ },
+ {
+  "q": "Why are other assistive technologies less well placed to detect issues?",
+  "options": [
+   "They cannot read pages",
+   "They only run mobile",
+   "They often mask issues",
+   "They ignore keyboard focus"
+  ],
+  "answer": 2,
+  "why": "They often compensate for deficiencies and thereby effectively mask issues that testing without them might identify."
+ },
+ {
+  "q": "Magnification settings can make which issue harder to spot?",
+  "options": [
+   "Missing text alternatives for images",
+   "Skipped heading levels in markup",
+   "Absent video captions and transcripts",
+   "Poor focus visibility or contrast"
+  ],
+  "answer": 3,
+  "why": "Settings in magnification software can improve focus visibility or text contrast but may also make it harder to identify a lack of either."
+ },
+ {
+  "q": "What does screen reader testing in a conformance test mainly check?",
+  "options": [
+   "Name, role and value",
+   "Typical everyday user journeys",
+   "Visual design preference scores",
+   "Server response timing figures"
+  ],
+  "answer": 0,
+  "why": "It focuses on particular types of content to check that they are programmatically available: name, role and value when focused."
+ },
+ {
+  "q": "Which kind of test aims to reflect the typical screen reader user experience?",
+  "options": [
+   "Conformance test checklists",
+   "Task-based usability tests",
+   "Automated rule-based scans",
+   "Source code inspections"
+  ],
+  "answer": 1,
+  "why": "Conformance-style screen reader testing does not try to emulate the typical experience. That is the aim of task-based usability tests with native screen reader users."
+ },
+ {
+  "q": "Which is a listed goal of screen reader testing?",
+  "options": [
+   "Benchmark browser vendors",
+   "Replace code reviews",
+   "Analyze ARIA constructs",
+   "Measure loading speeds"
+  ],
+  "answer": 2,
+  "why": "The BoK goals include identifying issues that are not apparent in automatic checks, analysing ARIA constructs and components, verifying code analyses, and assessing support across browser and screen reader combinations."
+ },
+ {
+  "q": "What are state changes, as the BoK describes them for screen reader testing?",
+  "options": [
+   "Changes to the page title",
+   "Changes of browser window size",
+   "Changes to the document language",
+   "Changes in areas without focus"
+  ],
+  "answer": 3,
+  "why": "They are changes that occur in areas of a page or mobile app that do not currently have focus, such as a toast message or a cart subtotal update."
+ },
+ {
+  "q": "Which success criteria are most relevant to announcing changes made out of focus?",
+  "options": [
+   "4.1.3, 4.1.2 and 3.2.2",
+   "1.3.1, 2.4.7 and 3.3.1",
+   "2.1.1, 2.4.3 and 2.4.1",
+   "1.4.3, 2.5.3 and 3.1.1"
+  ],
+  "answer": 0,
+  "why": "The BoK names 4.1.3 Status Messages, 4.1.2 Name, Role, Value, and 3.2.2 On Input."
+ },
+ {
+  "q": "Why does display:none fail to hide content only visually?",
+  "options": [
+   "Only mobile browsers honour it",
+   "Screen readers lose it too",
+   "It changes the focus order",
+   "Browsers ignore that style rule"
+  ],
+  "answer": 1,
+  "why": "Using display:none or visibility:hidden hides content for screen reader users as well, so it does not serve an author who wants non-visual hints for them."
+ },
+ {
+  "q": "What does the BoK say about untested screen reader and browser combinations?",
+  "options": [
+   "Use them as the baseline",
+   "Test them only for comparison",
+   "Do not test on them",
+   "Treat them as fully equal"
+  ],
+  "answer": 2,
+  "why": "Do not test on combinations that are not recommended or that do not fully support accessibility."
+ },
+ {
+  "q": "An automated test finds that an alt attribute is present. What still needs a human?",
+  "options": [
+   "Whether the attribute is present",
+   "Whether the image file loads",
+   "Whether the tag is valid",
+   "Whether the text makes sense"
+  ],
+  "answer": 3,
+  "why": "When the alt attribute is present, humans need to check whether the alternative text makes sense."
+ },
+ {
+  "q": "Which check on a button can be done automatically?",
+  "options": [
+   "Whether the element is named",
+   "Whether the name is meaningful",
+   "Whether the label is helpful",
+   "Whether the purpose is clear"
+  ],
+  "answer": 0,
+  "why": "Formal properties such as whether an element is named can be assessed automatically. Whether the text content is meaningful cannot."
+ },
+ {
+  "q": "Which is on the BoK's manual keyboard requirements list?",
+  "options": [
+   "Mnemonic accesskeys are documented everywhere",
+   "Visual label matches programmatic label",
+   "Tooltips appear whenever pointers hover",
+   "Tab stops remain under twelve"
+  ],
+  "answer": 1,
+  "why": "The list includes: the visual label matches the programmatic label (or is fully included in it)."
+ },
+ {
+  "q": "The BoK says the user can stop animation, or it stops automatically after how long?",
+  "options": [
+   "3 seconds",
+   "10 seconds",
+   "5 seconds",
+   "20 seconds"
+  ],
+  "answer": 2,
+  "why": "The user can stop the animation, or it stops automatically after 5 seconds."
+ },
+ {
+  "q": "Which colour check cannot be done automatically?",
+  "options": [
+   "Text on a solid background",
+   "Text sizes given in pixels",
+   "Text inside a link element",
+   "Text over gradients or images"
+  ],
+  "answer": 3,
+  "why": "Sufficient contrast needs a manual check where text sits on top of a gradient or images."
+ },
+ {
+  "q": "A design technically passes accessibility guidelines. What does the BoK warn?",
+  "options": [
+   "It may still be unintuitive",
+   "It must be fully usable",
+   "It needs no user testing",
+   "It goes beyond every requirement"
+  ],
+  "answer": 0,
+  "why": "Some designs may be complex or unintuitive for people with disabilities even if they technically pass the guidelines. Requirements are just the beginning."
+ },
+ {
+  "q": "Which feature does the BoK list for interacting with different page content on iOS?",
+  "options": [
+   "VoiceOver zoom",
+   "VoiceOver rotor",
+   "VoiceOver braille",
+   "VoiceOver handoff"
+  ],
+  "answer": 1,
+  "why": "The BoK lists the VoiceOver rotor, alongside read/browse mode, forms mode, application mode and the TalkBack menu."
+ },
+ {
+  "q": "You find odd screen reader output but have little experience. What does the BoK advise?",
+  "options": [
+   "Log it as a failure",
+   "Ask users to retest it",
+   "Do not assume an error",
+   "Switch off the reader now"
+  ],
+  "answer": 2,
+  "why": "If you are not experienced, do not assume something is an error. You may not know how to use the assistive technology correctly."
+ },
+ {
+  "q": "The BOSA Accessibility Checker is an open source monitoring tool used by which government? (Repeat from lesson 9.)",
+  "options": [
+   "The Spanish government",
+   "The Dutch government",
+   "The Portuguese government",
+   "The Belgian government"
+  ],
+  "answer": 3,
+  "why": "BOSA Accessibility Checker is the Belgian government's tool. Access Monitor is Portuguese, and Observatorio de Accesibilidad Web is Spanish."
+ }
+]
+</script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/prefs.js"></script>
+</body>
+</html>
